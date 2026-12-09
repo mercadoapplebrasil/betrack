@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetTrack</title>
+<meta name="claude:search" content="BetTrack: contagem de dias da proibição das bets no Brasil. Mostra há quantos dias os sites de apostas estão fora do ar, quantos dias faltam para o prazo da medida provisória 1.394 no Congresso, em que etapa estão o Congresso e o STF, a linha do tempo desde setembro de 2026 e os argumentos de cada lado. Visual de placa de contagem, em azul-marinho e laranja.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Há quantos dias o Brasil está sem bets legais, quanto falta para o prazo da medida provisória e em que pé estão o Congresso e o STF.">
+<meta name="theme-color" content="#16223f">
+<link rel="canonical" href="https://betrack.com.br/">
+<meta property="og:url" content="https://betrack.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BetTrack">
+<meta property="og:title" content="BetTrack: há quantos dias o Brasil está sem bets">
+<meta property="og:description" content="A proibição das bets contada dia a dia: o prazo da medida provisória, o Congresso, o STF e a linha do tempo desde o anúncio.">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-title" content="BetTrack">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316223f'/%3E%3Crect x='10' y='16' width='20' height='32' rx='5' fill='%230c1428'/%3E%3Crect x='34' y='16' width='20' height='32' rx='5' fill='%230c1428'/%3E%3Crect x='10' y='31' width='44' height='2' fill='%23d94f08'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("bettrack-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* LAYOUT: a placa de fábrica "estamos há N dias sem..." abre a página; ao lado, a contagem regressiva do prazo.
+   Depois: o que mudou, as três frentes (prazo, Congresso, STF), cenários, linha do tempo, os dois lados, números, ajuda. */
+:root{
+  --bg:#f3f4f7;--card:#ffffff;--ink:#131a2b;--mute:#56607a;--line:#d7dce6;--tint:#e8ecf4;
+  --board:#16223f;--board-ink:#f5f6f9;--tile:#0c1428;--sig:#d94f08;--sig-ink:#ffffff;--ok:#0a7a5a;--bolt:#9aa5bf;--today:#ffcf24;
+  --disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --text:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c111e;--card:#151c2e;--ink:#e8ecf5;--mute:#9ba6c0;--line:#28324b;--tint:#1a2338;
+  --board:#1b2a52;--board-ink:#f5f6f9;--tile:#0a1022;--sig:#ff7a33;--sig-ink:#1a0d04;--ok:#3ecf9c;--bolt:#6f7da3;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c111e;--card:#151c2e;--ink:#e8ecf5;--mute:#9ba6c0;--line:#28324b;--tint:#1a2338;
+  --board:#1b2a52;--board-ink:#f5f6f9;--tile:#0a1022;--sig:#ff7a33;--sig-ink:#1a0d04;--ok:#3ecf9c;--bolt:#6f7da3;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.disp{font-family:var(--disp);font-weight:800;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 14px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:34px}
+.brand h1 i{font-style:normal;color:var(--sig)}
+.brand p{margin:0;color:var(--mute);font-weight:500;font-size:15px}
+.tools{display:flex;gap:8px;flex:none}
+.tools button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.board{position:relative;background:var(--board);color:var(--board-ink);border-radius:18px;padding:30px 26px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.board::before,.board::after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bolt)}
+.board::before{left:12px}.board::after{right:12px}
+.board .l1{font-size:clamp(22px,4vw,30px);opacity:.9}
+.tiles{display:flex;justify-content:center;gap:8px}
+.tiles b{display:grid;place-items:center;width:clamp(64px,15vw,104px);height:clamp(92px,21vw,148px);background:var(--tile);border-radius:12px;font:800 clamp(72px,17vw,124px)/1 var(--disp);color:#fff;box-shadow:inset 0 -3px 0 rgba(255,255,255,.08);position:relative}
+.tiles b::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.07)}
+.board .l2{font-size:clamp(28px,5.4vw,42px)}
+.board .l3{margin:0;font-size:15px;opacity:.82;font-weight:500}
+.count{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.count .k{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.count .n{font:800 clamp(64px,12vw,92px)/.95 var(--disp);color:var(--sig)}
+.count .u{font-family:var(--disp);font-weight:700;font-size:24px;text-transform:uppercase;line-height:1.1}
+.count p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;margin-top:auto;padding:6px 12px;border-radius:999px;background:var(--tint);font-weight:700;font-size:14px}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+@media (max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.jump{display:flex;gap:8px;overflow-x:auto;padding-block:16px 4px}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--tint);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+
+section{padding-block:26px 2px}
+h2{margin:0 0 4px;font:800 clamp(28px,4.6vw,36px)/1.05 var(--disp);text-transform:uppercase;text-wrap:balance}
+.sub{margin:0 0 14px;color:var(--mute)}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 14px;padding:11px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0;padding-top:0}
+.log li:last-child{padding-bottom:0}
+.log time{font-weight:700;color:var(--sig);white-space:nowrap}
+
+.fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.front h3{margin:0;font:700 22px/1.1 var(--disp);text-transform:uppercase}
+.front .o{margin:2px 0 12px;color:var(--mute);font-size:15px}
+.front p{margin:0}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0}
+.steps li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute);white-space:nowrap}
+.steps li.ok{background:var(--board);border-color:var(--board);color:var(--board-ink)}
+.steps li.ok::before{content:"\2713\00a0"}
+.steps li.cur{background:var(--sig);border-color:var(--sig);color:var(--sig-ink)}
+.steps li.cur::before{content:"Agora:\00a0"}
+.bar{display:grid;grid-template-columns:repeat(120,minmax(0,1fr));gap:1px;height:26px;margin:4px 0 8px}
+.bar i{background:var(--tint);border-radius:1px}
+.bar i.d{background:var(--board)}
+.bar i.t{background:var(--sig)}
+.barleg{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute)}
+.big{font:800 40px/1 var(--disp);text-transform:uppercase}
+.big small{font:600 15px/1.2 var(--text);text-transform:none;color:var(--mute);margin-left:6px}
+
+.cen{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cen h3{margin:0 0 6px;font:700 21px/1.15 var(--disp);text-transform:uppercase}
+.cen p{margin:0}
+
+.band{background:var(--tint);border-radius:16px;padding:14px 16px 6px;margin-bottom:14px}
+.band h3{margin:0;font:700 21px/1.1 var(--disp);text-transform:uppercase}
+.leg{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+.leg i:first-child{margin-left:0}
+.bscroll{overflow-x:auto;padding:8px 0 6px}
+.tw{position:relative}
+.tw div{position:absolute}
+.ax{height:6px;border-radius:3px;background:repeating-linear-gradient(to right,var(--tint) 0 2px,var(--mute) 2px 28px)}
+.ax.f{background:repeating-linear-gradient(to right,var(--tint) 0 2px,var(--sig) 2px 28px)}
+.rc{height:14px;border-radius:4px;background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.3}
+.tr{height:14px;border-radius:4px;background:var(--ok);opacity:.4}
+.mt{width:2px;height:18px;background:var(--ink)}
+.mo{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tsun{width:22px;height:22px;border-radius:50%;background:var(--today);box-shadow:0 0 0 3px var(--ink)}
+.pt{width:14px;height:14px;border-radius:50%;background:var(--mute);border:3px solid var(--mute);transform:translate(-50%,-50%)}
+.pt.r{background:var(--card);border-color:var(--sig)}
+.fl{font-size:13px;font-weight:600;line-height:20px;white-space:nowrap;color:var(--ink)}
+.fl b{font-weight:700;color:var(--mute)}
+.fl.r b{color:var(--sig)}
+.ld{width:2px;background:var(--mute);opacity:.5}
+.ld.r{background:var(--sig);opacity:.8}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.tl li:first-child{border-top:0}
+.tl time{font-weight:700;white-space:nowrap}
+.tl b{display:block}
+.tl span.q{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;padding-top:2px}
+.tl li.next time,.tl li.next span.q{color:var(--sig)}
+.tlh{margin:18px 0 0;font:700 20px/1.1 var(--disp);text-transform:uppercase;color:var(--mute)}
+.tlh:first-child{margin-top:0}
+@media (max-width:560px){.tl li{grid-template-columns:5.2em minmax(0,1fr)}.tl span.q{grid-column:2}}
+
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sides h3{margin:0 0 8px;font:700 21px/1.15 var(--disp);text-transform:uppercase}
+.sides ul{margin:0;padding-left:1.1em}
+.sides li{margin:6px 0}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nums div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.nums b{display:block;font:800 34px/1 var(--disp);white-space:nowrap}
+.nums span{display:block;font-weight:600;margin-top:4px}
+.nums small{display:block;color:var(--mute);font-size:13px}
+
+.help{background:var(--tint);border-radius:16px;padding:18px}
+.help h2{font-size:26px}
+.help p{margin:6px 0 0;max-width:68ch}
+.help ul{margin:10px 0 0;padding-left:1.1em}
+.help li{margin:4px 0}
+
+footer{margin-top:34px;background:var(--board);color:var(--board-ink)}
+footer .wrap{padding-block:24px 30px}
+footer p{margin:0 0 10px;max-width:74ch;font-size:15px}
+footer ul{margin:0;padding-left:1.1em;font-size:15px}
+footer li{margin:3px 0}
+</style>
+<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <div class="brand"><h1 class="disp">Bet<i>Track</i></h1><p id="hoje">A proibição das bets, contada dia a dia.</p></div>
+  <div class="tools">
+    <button type="button" id="bt-atualizar" aria-label="Atualizar a página" title="Atualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    <button type="button" id="bt-tema" aria-label="Trocar entre tema claro e escuro" title="Tema claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="board" role="img" id="board" aria-label="Contagem de dias sem bets legais">
+      <div class="l1 disp">O Brasil está há</div>
+      <div class="tiles num" id="tiles"><b>6</b><b>4</b></div>
+      <div class="l2 disp">dias sem bets legais</div>
+      <p class="l3">Os sites saíram do ar em 6 de outubro de 2026. Desde o anúncio da MP, em 25 de setembro, são <span class="num" id="anuncio">75</span> dias.</p>
+    </div>
+    <div class="count">
+      <span class="k">Prazo no Congresso</span>
+      <span class="n num" id="falta">85</span>
+      <span class="u" id="faltau">dias para a MP perder a validade</span>
+      <p>Se a medida provisória 1.394 não for votada até as 23h59 de 4 de março de 2027, a proibição cai.</p>
+      <span class="pill" id="status">Proibição em vigor</span>
+    </div>
+  </div>
+  <nav class="jump" aria-label="Ir para uma parte da página">
+    <a href="#mudou">O que mudou</a><a href="#agora">Em que pé está</a><a href="#cenarios">O que pode acontecer</a><a href="#linha">Linha do tempo</a><a href="#lados">Os dois lados</a><a href="#numeros">Números</a><a href="#ajuda">Ajuda</a>
+  </nav>
+</div>
+
+<section class="wrap" id="mudou">
+  <h2>O que mudou</h2>
+  <p class="sub">As últimas novidades, da mais recente para a mais antiga. Conferido em 9 de dezembro de 2026, às 17h.</p>
+  <div class="panel"><ul class="log" id="log"></ul></div>
+</section>
+
+<section class="wrap" id="agora">
+  <h2>Em que pé está</h2>
+  <p class="sub">A proibição depende de três frentes ao mesmo tempo.</p>
+  <div class="fronts">
+    <div class="panel front">
+      <h3>O prazo</h3>
+      <p class="o">Uma medida provisória vale por até 120 dias</p>
+      <div class="big num" id="pdia">Dia 76<small>de 120</small></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="barleg"><span>25 set 2026</span><span>4 mar 2027</span></div>
+      <p style="margin-top:10px">A contagem para durante o recesso do Congresso, de 23 de dezembro a 1º de fevereiro. Por isso os 120 dias terminam só em março.</p>
+    </div>
+    <div class="panel front">
+      <h3>No Congresso</h3>
+      <p class="o">Medida provisória 1.394/2026</p>
+      <ul class="steps"><li class="ok">Em vigor</li><li class="cur">Comissão mista</li><li>Câmara</li><li>Senado</li><li>Lei</li></ul>
+      <p>A comissão de deputados e senadores que precisa dar o primeiro parecer ainda não foi instalada. Tem 42 nomes indicados para 52 vagas, sem presidente e sem relator. O texto recebeu 99 emendas.</p>
+    </div>
+    <div class="panel front">
+      <h3>No STF</h3>
+      <p class="o">Quatro ações contra a MP, com relatoria do ministro Luiz Fux</p>
+      <ul class="steps"><li class="ok">Ações</li><li class="ok">Audiência pública</li><li class="cur">Julgamento</li></ul>
+      <p>Em 8 de novembro, Fux suspendeu todos os processos de instâncias inferiores sobre a MP até o Supremo julgar as ações 8.024, 8.027, 8.028 e 8.035. O julgamento no plenário ainda não tem data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="cenarios">
+  <h2>O que pode acontecer</h2>
+  <p class="sub">Três desfechos possíveis. O site só acompanha, não faz previsão.</p>
+  <div class="cen">
+    <div class="panel"><h3>O Congresso aprova</h3><p>A medida vira lei e a proibição passa a ser definitiva. O texto pode ser alterado no caminho: há 99 emendas, e várias propõem regras de transição ou a volta do mercado regulado.</p></div>
+    <div class="panel"><h3>O prazo vence sem voto</h3><p>A MP é arquivada e perde a validade. As bets poderiam voltar a operar, e o governo não pode reeditar a mesma medida no mesmo ano legislativo. O Congresso teria 60 dias para definir, por decreto, o que vale para o período em que a proibição existiu.</p></div>
+    <div class="panel"><h3>O STF decide antes</h3><p>O Supremo pode manter ou derrubar a MP ao julgar as quatro ações. Uma decisão do plenário vale para o país todo, qualquer que seja a situação no Congresso.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="linha">
+  <h2>Linha do tempo</h2>
+  <p class="sub">Do anúncio à imprensa até o fim do prazo: a transição, os protestos dos clubes, a Justiça e o Congresso.</p>
+  <div class="band"><h3>De 25 de setembro a 4 de março</h3><p class="leg"><i style="background:var(--mute)"></i>Já aconteceu<i style="background:var(--today)"></i>Hoje<i style="background:var(--sig)"></i>Pela frente<i style="background:var(--ok);opacity:.5"></i>Transição<i style="background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 4px);opacity:.5"></i>Recesso. Arraste para o lado.</p><div class="bscroll" id="band" aria-hidden="true"></div></div>
+  <div class="panel" id="tl"></div>
+</section>
+
+<section class="wrap" id="lados">
+  <h2>Os dois lados</h2>
+  <p class="sub">Os principais argumentos levados ao Congresso e à audiência pública do STF.</p>
+  <div class="sides">
+    <div class="panel">
+      <h3>Quem defende a proibição</h3>
+      <ul>
+        <li>O governo, pelos ministérios da Saúde e da Justiça e pela Advocacia-Geral da União, diz que as apostas causam danos à saúde, à renda e às famílias.</li>
+        <li>Uma pesquisa Atlas/Bloomberg apontou 75% dos brasileiros a favor do fim das apostas online.</li>
+        <li>A associação dos supermercados apresentou ao STF um estudo que liga o fim das bets ao aumento das compras de comida.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Quem é contra</h3>
+      <ul>
+        <li>As associações do setor dizem que proibir não acaba com as apostas e empurra o público para sites ilegais, sem nenhuma proteção.</li>
+        <li>Mais de 20 clubes de futebol foram ao STF. O Flamengo estima perder até R$ 430 milhões em receita.</li>
+        <li>O setor fala em 3,5 mil demissões e lembra que as empresas pagaram licenças de R$ 30 milhões para operar até 2029.</li>
+        <li>As apostas reguladas renderam R$ 14,45 bilhões ao governo e a repasses legais em 2025.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="numeros">
+  <h2>Números</h2>
+  <p class="sub">Situação em 9 de dezembro de 2026.</p>
+  <div class="nums">
+    <div><b class="num">99</b><span>emendas</span><small>apresentadas à MP no Congresso</small></div>
+    <div><b class="num">42 de 52</b><span>vagas preenchidas</span><small>na comissão mista</small></div>
+    <div><b class="num">4</b><span>ações no STF</span><small>contra a medida provisória</small></div>
+    <div><b class="num">R$ 200 mil</b><span>de multa por dia</span><small>para empresa que continuar operando</small></div>
+    <div><b class="num">5,2 mil</b><span>sites ilegais</span><small>com bloqueio pedido à Anatel em 48 horas, em setembro</small></div>
+    <div><b class="num">R$ 6,7 bi</b><span>de arrecadação</span><small>prevista com as bets em 2027, antes da MP</small></div>
+  </div>
+</section>
+
+<section class="wrap" id="ajuda">
+  <div class="help">
+    <h2>Apostar virou um problema?</h2>
+    <p>O transtorno do jogo tem tratamento, e a proibição não faz a vontade sumir. Estes caminhos são gratuitos:</p>
+    <ul>
+      <li><b>CAPS da sua cidade</b>, pelo SUS, sem precisar de encaminhamento.</li>
+      <li><b>Jogadores Anônimos</b>, com reuniões presenciais e online: <a href="https://jogadoresanonimos.org.br">jogadoresanonimos.org.br</a></li>
+      <li><b>CVV</b>, 24 horas por dia: ligue 188 ou acesse <a href="https://cvv.org.br">cvv.org.br</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p>Informações conferidas em 9 de dezembro de 2026. A contagem segue a data deste aparelho e vira sozinha à meia-noite. Votações e julgamentos podem ser adiados. O BetTrack é um site independente, sem ligação com governo, partidos ou empresas de apostas, e não tem links para sites de apostas.</p>
+  <p>Fontes:</p>
+  <ul>
+    <li><a href="https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/175871">Congresso Nacional, página da MP 1.394/2026</a></li>
+    <li><a href="https://noticias.stf.jus.br/postsnoticias/stf-suspende-processos-que-questionam-constitucionalidade-de-mp-das-bets/">STF, suspensão dos processos sobre a MP</a></li>
+    <li><a href="https://conjur.com.br/2026-nov-09/fux-suspende-todos-os-processos-sobre-mp-que-proibiu-bets/">Conjur, decisão de Fux de 8 de novembro</a></li>
+    <li><a href="https://focusgn.com/brasil/mp-bets-comissao-mista-nova-indicacao">Focus Gaming News, composição da comissão mista</a></li>
+    <li><a href="https://www.bahianoticias.com.br/noticia/324339-congresso-nao-instala-comissao-e-mp-das-bets-assinada-por-lula-pode-caducar-com-apostas-voltando-a-funcionar">Bahia Notícias, risco de a MP caducar</a></li>
+    <li><a href="https://bnldata.com.br/ajuste-fiscal-empurra-mp-das-bets-para-2027-aponta-o-globo/">BNLData, votação empurrada para 2027</a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const MO=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const ML=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const WL=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const DN=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
+const P=s=>{const a=s.split("-").map(Number);return DN(a[0],a[1],a[2])};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{const a=s.split("-").map(Number);return (a[2]===1?"1º":a[2])+" "+MO[a[1]-1]+(a[0]!==2026?" "+a[0]:"")};
+
+const FORA=P("2026-10-06"), INI=P("2026-09-25"), FIM=P("2027-03-04"), R0=P("2026-12-23"), R1=P("2027-02-01");
+
+const LOG=[
+ {d:"2026-12-07",t:"O Globo aponta que a votação da MP deve ficar para 2027. A pauta do ajuste fiscal tomou as últimas semanas do ano."},
+ {d:"2026-12-04",t:"Nos bastidores do Congresso, a expectativa é que a comissão mista só seja instalada depois do Carnaval."},
+ {d:"2026-12-03",t:"A comissão mista recebeu mais uma indicação e chegou a 42 nomes para 52 vagas."},
+ {d:"2026-12-02",t:"O líder do governo na Câmara, Paulo Pimenta, disse que a comissão pode ser instalada nos próximos dias."},
+ {d:"2026-11-09",t:"O Congresso prorrogou a validade da MP por mais 60 dias."},
+ {d:"2026-11-08",t:"Fux suspendeu todos os processos de instâncias inferiores sobre a MP."}
+];
+const EV=[
+ {d:"2026-09-25",l:"MP anunciada",t:"Lula anuncia e assina a MP 1.394",x:"O anúncio é feito em um evento em São Paulo, a nove dias do primeiro turno da eleição. Depósitos e novas apostas param na hora. No mesmo dia, as empresas lançam o manifesto Proibir não é proteger."},
+ {d:"2026-09-28",l:"Setor no STF",t:"Setor vai ao STF",x:"As associações ANJL e IBJR pedem a suspensão da medida."},
+ {d:"2026-09-29",l:"Anatel bloqueia",t:"Bloqueio de sites ilegais",x:"O governo informa que pediu à Anatel o bloqueio de 5,2 mil sites ilegais em 48 horas."},
+ {d:"2026-09-30",l:"Flamengo no STF",t:"Flamengo entra na ação",x:"O clube pede para participar do processo no Supremo e estima perder até R$ 430 milhões em 2027."},
+ {d:"2026-10-01",l:"Mais clubes",t:"Mais clubes vão ao STF",x:"São Paulo, Botafogo, Vitória, Ponte Preta, Guarani e Portuguesa pedem para entrar nas ações."},
+ {d:"2026-10-02",l:"Fux cobra AGU",t:"Fux dá 72 horas ao governo",x:"O ministro pede explicações à Advocacia-Geral da União. Cruzeiro, Fluminense e outros 14 clubes também pedem para ser ouvidos. No total, pelo menos 23 clubes foram ao Supremo."},
+ {d:"2026-10-05",l:"Fim dos saques",t:"Último dia da transição",x:"Termina o prazo para sacar o saldo e para tirar as marcas de bets das camisas, placas e anúncios. O Santos suspende o contrato com a Novibet. Grêmio e Cruzeiro ficam sem patrocinador principal."},
+ {d:"2026-10-06",l:"Sites fora do ar",t:"Sites saem do ar",x:"As plataformas encerram a operação no Brasil. É daqui que a placa conta os dias. No mesmo dia, o governo pede ao STF que mantenha a proibição."},
+ {d:"2026-10-07",l:"Protesto nos jogos",t:"Protesto dos clubes no Brasileirão",x:"Na primeira rodada sem bets, em 7 e 8 de outubro, as placas de nove dos dez jogos mostram frases como Proibir não é proteger e Não se muda a regra no meio do jogo. O Flamengo também protesta em campo."},
+ {d:"2026-10-08",l:"Liminar Stake",t:"Liminar da Stake",x:"A Justiça Federal de São Paulo autoriza a empresa a operar até 25 de outubro. O TRF-3 derruba a decisão no dia seguinte."},
+ {d:"2026-10-09",l:"Saldos devolvidos",t:"Devolução dos saldos",x:"Começa o período previsto, até 14 de outubro, para os bancos devolverem o dinheiro que os apostadores não sacaram."},
+ {d:"2026-10-13",l:"99 emendas",t:"Fim do prazo de emendas",x:"Deputados e senadores apresentam 99 emendas à MP."},
+ {d:"2026-10-25",l:"Licenças extintas",t:"Autorizações extintas",x:"As licenças das empresas deixam de valer, 30 dias depois da publicação."},
+ {d:"2026-11-03",l:"Audiência STF",t:"Audiência pública no STF",x:"Fux ouve 34 participantes, entre governo, clubes e empresas. O ministro tinha deixado o tema para depois do segundo turno da eleição."},
+ {d:"2026-11-06",l:"Liminar cai no TRF-3",t:"Liminar para três plataformas dura horas",x:"Uma desembargadora do TRF-3 autoriza três empresas a voltar. O presidente do tribunal derruba a decisão no mesmo dia."},
+ {d:"2026-11-08",l:"Fux suspende ações",t:"Fux suspende os processos",x:"Ações em primeira e segunda instância ficam paradas até o Supremo julgar o caso."},
+ {d:"2026-11-09",l:"MP prorrogada",t:"Validade prorrogada",x:"O Congresso estende a MP por mais 60 dias."},
+ {d:"2026-12-02",l:"Governo cobra comissão",t:"Governo cobra a comissão mista",x:"O líder do governo na Câmara diz que a votação é prioridade e que a comissão pode ser instalada nos próximos dias."},
+ {d:"2026-12-23",l:"Recesso",t:"Começa o recesso do Congresso",x:"A contagem do prazo da MP para até 1º de fevereiro."},
+ {d:"2027-02-01",l:"Novo Congresso",t:"Posse do novo Congresso",x:"Os eleitos assumem. O prazo da MP volta a correr no dia seguinte."},
+ {d:"2027-02-10",l:"Carnaval",t:"Fim do Carnaval",x:"Se a comissão for instalada só depois, sobram cerca de três semanas para votar na comissão, na Câmara e no Senado."},
+ {d:"2027-03-04",l:"Fim do prazo",t:"Último dia da MP",x:"Sem votação até as 23h59, a proibição perde a validade."}
+];
+
+function tiles(n){return String(n).split("").map(c=>"<b>"+c+"</b>").join("")}
+function prazo(T){ // dias contados do prazo de 120, sem o recesso
+  let c=0;for(let d=INI;d<=Math.min(T,FIM);d++){if(d>=R0&&d<=R1)continue;c++}return c;
+}
+function band(T){
+  const el=document.getElementById("band"),PX=28,X0=16,LH=20,NL=6,X=d=>X0+(d-INI)*PX;
+  const cx=document.createElement("canvas").getContext("2d");
+  cx.font='700 13px "IBM Plex Sans", Arial, sans-serif';
+  const groups=[];
+  for(const x of EV){const d=P(x.d),g=groups[groups.length-1];
+    if(g&&g.d===d)g.l.push(x.l);else groups.push({d,day:d===T?"Hoje":String(Number(x.d.slice(8))),l:[x.l],fut:d>=T})}
+  // 1) escolhe o lado e a faixa de cada rótulo, da direita para a esquerda
+  const occ=[[],[]],placed=[];
+  for(let k=0;k<NL;k++){occ[0].push([]);occ[1].push([])}
+  let maxR=X(FIM+1);
+  for(let gi=groups.length-1;gi>=0;gi--){
+    const g=groups[gi],px=X(g.d);
+    g.lab=g.l.join(", ");
+    const w=Math.ceil(cx.measureText(g.day+" "+g.lab).width)+4,a=px-2,b=px+6+w,pref=gi%2;
+    let pick=null;
+    for(let j=0;j<NL&&!pick;j++){
+      for(const s of [pref,1-pref]){
+        if(!occ[s][j].every(q=>b+6<q[0]||a>q[1]+6))continue;
+        if(placed.some(q=>q.s===s&&q.j>j&&q.px>=a&&q.px<=b+2))continue;
+        pick={s,j};break;
+      }
+    }
+    if(!pick)pick={s:pref,j:NL-1};
+    occ[pick.s][pick.j].push([a,b]);placed.push({s:pick.s,j:pick.j,px});
+    g.s=pick.s;g.j=pick.j;g.px=px;maxR=Math.max(maxR,b);
+  }
+  // 2) a altura segue as faixas realmente usadas
+  const up=Math.max(0,...groups.filter(g=>!g.s).map(g=>g.j+1)),dn=Math.max(0,...groups.filter(g=>g.s).map(g=>g.j+1));
+  const AX=18+up*LH,MY=AX+24+dn*LH,H=MY+44;
+  const tc=Math.min(Math.max(T,INI),FIM);
+  let h='<div class="tr" style="left:'+X0+'px;top:'+(AX-4)+'px;width:'+(FORA-INI)*PX+'px"></div>';
+  h+='<div class="rc" style="left:'+X(R0)+'px;top:'+(AX-4)+'px;width:'+(R1-R0+1)*PX+'px"></div>';
+  h+='<div class="ax" style="left:'+X0+'px;top:'+AX+'px;width:'+(tc-INI)*PX+'px"></div>';
+  if(T<FIM)h+='<div class="ax f" style="left:'+X(tc)+'px;top:'+AX+'px;width:'+(FIM-tc+1)*PX+'px"></div>';
+  h+='<div class="mo" style="left:'+X0+'px;top:'+(MY+20)+'px">transição: sites no ar só para saque</div>';
+  h+='<div class="mo" style="left:'+(X(R0)+4)+'px;top:'+(MY+20)+'px">recesso do Congresso</div>';
+  h+='<div class="mo" style="left:0;top:'+MY+'px">set</div>';
+  for(const [y,m] of [[2026,10],[2026,11],[2026,12],[2027,1],[2027,2],[2027,3]]){
+    const x=X(DN(y,m,1));
+    h+='<div class="mt" style="left:'+(x-1)+'px;top:'+(AX-6)+'px"></div><div class="mo" style="left:'+(x+4)+'px;top:'+MY+'px">'+MO[m-1]+(m===1?" "+y:"")+'</div>';
+  }
+  for(const g of groups){
+    const top=g.s?AX+18+g.j*LH:AX-14-(g.j+1)*LH;
+    const lt=g.s?AX+6:top+3,lh=g.s?top+LH-4-(AX+6):AX-(top+3),r=g.fut?" r":"";
+    h+='<div class="ld'+r+'" style="left:'+(g.px-1)+'px;top:'+lt+'px;height:'+lh+'px"></div><div class="fl'+r+'" style="left:'+(g.px+5)+'px;top:'+top+'px"><b>'+g.day+'</b> '+esc(g.lab)+'</div>';
+    if(g.d!==T)h+='<div class="pt'+r+'" style="left:'+g.px+'px;top:'+(AX+3)+'px"></div>';
+  }
+  if(T>=INI&&T<=FIM)h+='<div class="tsun" style="left:'+(X(T)-11)+'px;top:'+(AX-8)+'px"></div>';
+  el.innerHTML='<div class="tw" style="width:'+(maxR+16)+'px;height:'+H+'px">'+h+'</div>';
+  el.scrollLeft=Math.max(0,X(tc)-el.clientWidth*0.35);
+}
+function quando(n){return n===0?"Hoje":n===1?"Amanhã":n>1?"Faltam "+n+" dias":n===-1?"Ontem":"Há "+(-n)+" dias"}
+function render(){
+  const t=new Date(),T=DN(t.getFullYear(),t.getMonth()+1,t.getDate());
+  document.getElementById("hoje").textContent="Hoje é "+WL[t.getDay()]+", "+t.getDate()+" de "+ML[t.getMonth()]+" de "+t.getFullYear()+".";
+  const fora=Math.max(0,T-FORA);
+  document.getElementById("tiles").innerHTML=tiles(fora);
+  document.getElementById("board").setAttribute("aria-label","O Brasil está há "+fora+" dias sem bets legais");
+  document.getElementById("anuncio").textContent=Math.max(0,T-INI);
+  const f=FIM-T,fe=document.getElementById("falta"),fu=document.getElementById("faltau");
+  if(f>1){fe.textContent=f;fu.textContent="dias para a MP perder a validade"}
+  else if(f===1){fe.textContent="1";fu.textContent="dia para a MP perder a validade"}
+  else if(f===0){fe.textContent="Hoje";fu.textContent="é o último dia da MP"}
+  else{fe.textContent=-f;fu.textContent=(f===-1?"dia":"dias")+" desde o fim do prazo";document.getElementById("status").textContent="Prazo encerrado: confira a situação"}
+  const p=prazo(T);
+  document.getElementById("pdia").innerHTML="Dia "+p+"<small>de 120</small>";
+  let b="";for(let i=1;i<=120;i++)b+='<i class="'+(i<p?"d":i===p?"t":"")+'"></i>';
+  document.getElementById("bar").innerHTML=b;
+  document.getElementById("log").innerHTML=LOG.map(x=>"<li><time>"+fmt(x.d)+"</time><div>"+esc(x.t)+"</div></li>").join("");
+  band(T);
+  const up=EV.filter(x=>P(x.d)>=T),pa=EV.filter(x=>P(x.d)<T).reverse();
+  const row=(x,i,nx)=>'<li class="'+(nx&&i===0?"next":"")+'"><time>'+fmt(x.d)+"</time><div><b>"+esc(x.t)+"</b>"+esc(x.x)+'</div><span class="q">'+quando(P(x.d)-T)+"</span></li>";
+  document.getElementById("tl").innerHTML=
+    (up.length?'<h3 class="tlh">Pela frente</h3><ul class="tl">'+up.map((x,i)=>row(x,i,true)).join("")+"</ul>":"")+
+    '<h3 class="tlh">Já aconteceu</h3><ul class="tl">'+pa.map((x,i)=>row(x,i,false)).join("")+"</ul>";
+}
+render();
+// vira sozinha à meia-noite
+setInterval(()=>{const n=new Date();if(n.getHours()===0&&n.getMinutes()<2)render()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+document.getElementById("bt-atualizar").addEventListener("click",()=>location.reload());
+document.getElementById("bt-tema").addEventListener("click",()=>{
+  const r=document.documentElement,cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";
+  r.setAttribute("data-theme",nx);try{localStorage.setItem("bettrack-tema",nx)}catch(e){}
+});
+}
+</script>
+
+</body>
+</html>
