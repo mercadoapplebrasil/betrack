@@ -129,6 +129,14 @@ def trocas(h):
         add('</body>', hb + '</body>', '<!--hora-->')
     except OSError:
         AVISOS.append('tools/hora.html não achado')
+    # 14) menu ☰ igual ao da Lotérica (10/12/2026); bloco em tools/menu.html (gerado pelo menu_lateral.py). Vem antes das notificações:
+    #     o item "Notificações" entra na gaveta quando o painel monta
+    try:
+        mn = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'menu.html'), encoding='utf-8').read()
+        anc = '<!--ntfcfg-->' if '<!--ntfcfg-->' in h else '</body>'
+        add(anc, mn + anc, '<!--mnl-->')
+    except OSError:
+        AVISOS.append('tools/menu.html não achado')
     # 8) notificações (10/12/2026): sino no topo e painel; o bloco fica em tools/notificacoes.html (gerado pelo ntfcfg.py)
     try:
         bloco = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notificacoes.html'), encoding='utf-8').read()
