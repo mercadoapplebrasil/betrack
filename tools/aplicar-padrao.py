@@ -111,6 +111,18 @@ def trocas(h):
             out.append((m.group(0), JS_NOVO))
     # 7) seções que abrem e fecham (09/12/2026)
     add(SECOES_ANCORA, SECOES_ANCORA + '\n' + secoes_tag(), 'data-secoes=')
+    # 10) cartões padrão dos outros sites em "Acompanhe também" (10/12/2026); bloco em tools/cartoes.html (gerado pelo cartoes_sites.py)
+    if '<!--sc-->' not in h:
+        try:
+            cart = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cartoes.html'), encoding='utf-8').read()
+            i = h.find('id="outros"')
+            m = re.compile(r'<div class="sites">.*?</div>', re.S).search(h, i) if i >= 0 else None
+            if m:
+                out.append((m.group(0), cart))
+            else:
+                AVISOS.append('cartões de Acompanhe também não achados')
+        except OSError:
+            AVISOS.append('tools/cartoes.html não achado')
     # 8) notificações (10/12/2026): sino no topo e painel; o bloco fica em tools/notificacoes.html (gerado pelo ntfcfg.py)
     try:
         bloco = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notificacoes.html'), encoding='utf-8').read()
