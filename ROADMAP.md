@@ -5,6 +5,7 @@ Site independente que conta os dias da proibição das bets no Brasil (MP 1.394/
 Atualizado em 09/12/2026.
 
 ## Feito
+- [x] Notificações (10/12): sino no topo; nova linha com fonte em "O que mudou" vira notificação sozinha (ação "Notificar novidades", 8h às 22h)
 - [x] Placa "o Brasil está há N dias sem bets" e contagem do prazo da MP
 - [x] Linha do tempo clicável, com filtros por tema e a fonte de cada marco
 - [x] O que mudou, em que pé estão o Congresso e o STF, cenários, os dois lados, números, todos os marcos e ajuda
