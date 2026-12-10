@@ -272,6 +272,7 @@ h2{margin:0 0 4px;font:800 clamp(28px,4.6vw,36px)/1.05 var(--disp);text-transfor
 .sites span{display:block;margin-top:2px}
 .sites small{display:block;margin-top:6px;color:var(--mute);font-size:13px;font-weight:700}
 @media (hover:hover){.sites a:hover{border-color:var(--ink)}}
+.sites a.m-tnv{background:#c8102e;border-color:#c8102e;color:#fff}.sites a.m-bt{background:#16223f;border-color:#16223f;color:#f5f6f9}.sites a.m-fo{background:#00843d;border-color:#00843d;color:#fff}.sites a.m-tnv b,.sites a.m-bt b,.sites a.m-fo b{color:inherit}.sites a.m-bt b i{font-style:normal;color:#ff7a33}.sites a.m-tnv small,.sites a.m-bt small,.sites a.m-fo small{color:inherit;opacity:1}.sites a.m-tnv:hover,.sites a.m-bt:hover,.sites a.m-fo:hover{border-color:#ffd23f}
 
 footer{margin-top:34px;background:var(--board);color:var(--board-ink)}
 footer .wrap{padding-block:24px 30px}
@@ -411,8 +412,8 @@ footer li{margin:4px 0}
   <h2>Acompanhe também</h2>
   <p class="sub">Outros sites com a mesma ideia: o que está acontecendo, dia a dia.</p>
   <div class="sites">
-    <a href="https://folhinhadobrasil.com.br/"><b>Folhinha do Brasil</b><span>As próximas datas do governo, do Congresso e da economia</span><small>folhinhadobrasil.com.br</small></a>
-    <a href="https://timenovermelho.com.br/"><b>Time no Vermelho</b><span>Os clubes brasileiros proibidos de contratar e as dívidas de cada um</span><small>timenovermelho.com.br</small></a>
+    <a class="m-fo" href="https://folhinhadobrasil.com.br/"><b style="font-family:'Baloo 2',Nunito,Arial,sans-serif;text-transform:none">Folhinha do Brasil</b><span>As próximas datas do governo, do Congresso e da economia</span><small>folhinhadobrasil.com.br</small></a>
+    <a class="m-tnv" href="https://timenovermelho.com.br/"><b>Time no Vermelho</b><span>Os clubes brasileiros proibidos de contratar e as dívidas de cada um</span><small>timenovermelho.com.br</small></a>
   </div>
 </section>
 
@@ -603,6 +604,7 @@ function grupos(){
   return out;
 }
 const proxIdx=()=>{const i=G.findIndex(g=>g.DE>=T);return i>=0?i:G.length-1};
+const atualIdx=()=>{let i=-1;G.forEach((g,k)=>{if(g.D<=T)i=k});return i>=0?i:0};
 const pick=D=>{let i=G.findIndex(g=>g.D===D);if(i>=0)return i;i=G.findIndex(g=>g.D>D);return i>=0?i:G.length-1};
 
 function hero(t){
@@ -767,7 +769,7 @@ function textos(){
 }
 function linha(novo){
   const keep=!novo&&G[sel]?G[sel].D:null;
-  G=grupos();sel=keep==null?proxIdx():pick(keep);
+  G=grupos();sel=keep==null?atualIdx():pick(keep);
   chips();band();marca();detalhe();lista();mostra("ini",false);
 }
 function tudo(){
@@ -787,7 +789,7 @@ $("band").addEventListener("keydown",e=>{
 });
 $("tl-prev").addEventListener("click",()=>escolhe(sel-1,"sel",true));
 $("tl-next").addEventListener("click",()=>escolhe(sel+1,"sel",true));
-$("tl-hoje").addEventListener("click",()=>escolhe(proxIdx(),"ini",true));
+$("tl-hoje").addEventListener("click",()=>escolhe(atualIdx(),"ini",true));
 function onChip(e){
   const b=e.target.closest("button[data-c]");if(!b)return;
   filt=b.dataset.c;try{localStorage.setItem("bettrack-filtro",filt)}catch(_){}
