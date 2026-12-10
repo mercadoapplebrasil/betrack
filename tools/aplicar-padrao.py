@@ -50,33 +50,40 @@ bt.addEventListener("click",()=>{const nx=rz.getAttribute("data-theme")==="dark"
 rotulo()}'''
 
 
+AVISOS = []   # trechos que não foram achados: o resto do padrão é aplicado mesmo assim
+
+
 def trocas(h):
     """Devolve a lista de (antigo, novo) que faltam aplicar em h (cada antigo aparece uma vez)."""
     out = []
+    AVISOS.clear()
 
     def add(antigo, novo, marca):
         if marca in h:
             return
         if h.count(antigo) != 1:
-            raise SystemExit('trecho não achado exatamente uma vez (%d): %s' % (h.count(antigo), antigo[:80]))
+            AVISOS.append('trecho não achado exatamente uma vez (%d): %s' % (h.count(antigo), antigo[:80]))
+            return
         out.append((antigo, novo))
 
     # 1) cabeçalho: ícones completos, og/twitter, JSON-LD, tema inicial com cor da barra
     m = re.search(r'<meta name="twitter:card" content="summary">\n<meta name="apple-mobile-web-app-title" content="BetTrack">\n<link rel="icon" href="data:image/svg\+xml[^\n]*\n<script>try\{var t=localStorage\.getItem\("bettrack-tema"\);[^\n]*</script>', h)
     if 'rel="manifest"' not in h:
         if not m:
-            raise SystemExit('bloco do cabeçalho não achado')
-        out.append((m.group(0), HEAD_NOVO))
+            AVISOS.append('bloco do cabeçalho não achado')
+        else:
+            out.append((m.group(0), HEAD_NOVO))
     # 2) CSS: tira o escuro pelo sistema, entra o link de pular e a troca de ícone do tema
     m = re.search(r'@media \(prefers-color-scheme:dark\)\{:root:not\(\[data-theme="light"\]\)\{\n[^\n]*\n[^\n]*color-scheme:dark\}\}\n', h)
     if '.pular{' not in h:
         if not m:
-            raise SystemExit('bloco prefers-color-scheme do CSS não achado')
-        out.append((m.group(0), CSS_NOVO + '\n'))
+            AVISOS.append('bloco prefers-color-scheme do CSS não achado')
+        else:
+            out.append((m.group(0), CSS_NOVO + '\n'))
     # 3) topo com <header>, link de pular e <main>
     add('<div class="wrap top">', '<a class="pular" href="#conteudo">Ir para o conteúdo</a>\n\n<header class="wrap top">', '<header class="wrap top">')
     m = re.search(r'<button type="button" id="bt-tema"[^\n]*</button>', h)
-    if 'class="lua"' not in h:
+    if 'class="lua"' not in h and m:
         out.append((m.group(0), BOTAO_NOVO))
     add('  </div>\n</div>\n\n<div class="wrap">\n  <div class="hero">', '  </div>\n</header>\n\n<main id="conteudo">\n<div class="wrap">\n  <div class="hero">', '<main id="conteudo">')
     add('<footer><div class="wrap">', '</main>\n\n<footer><div class="wrap">', '</main>')
@@ -89,8 +96,9 @@ def trocas(h):
     m = re.search(r'\$\("bt-tema"\)\.addEventListener\("click",\(\)=>\{\n[^\n]*prefers-color-scheme[^\n]*\n[^\n]*\n\}\);', h)
     if 'const rotulo=' not in h:
         if not m:
-            raise SystemExit('script do botão de tema não achado')
-        out.append((m.group(0), JS_NOVO))
+            AVISOS.append('script do botão de tema não achado')
+        else:
+            out.append((m.group(0), JS_NOVO))
     return out
 
 
@@ -98,6 +106,8 @@ if __name__ == '__main__':
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html')
     h = open(p, encoding='utf-8').read()
     t = trocas(h)
+    for a in AVISOS:
+        print('aviso:', a, file=sys.stderr)
     if '--json' in sys.argv:
         print(json.dumps([{'old_text': a, 'new_text': b} for a, b in t], ensure_ascii=False))
         sys.exit(0)
