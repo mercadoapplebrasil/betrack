@@ -616,6 +616,7 @@ const WS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const WL=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
 const $=id=>document.getElementById(id);
 const DN=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
+const agoraBR=()=>{try{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));if(!isNaN(d))return d;}catch(e){}return new Date();};
 const P=s=>{const a=s.split("-").map(Number);return DN(a[0],a[1],a[2])};
 const PARTS=n=>{const t=new Date(n*864e5);return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),w:t.getUTCDay()}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -846,7 +847,7 @@ function linha(novo){
   chips();band();marca();detalhe();lista();mostra("ini",false);
 }
 function tudo(){
-  const t=new Date();T=DN(t.getFullYear(),t.getMonth()+1,t.getDate());TY=t.getFullYear();
+  const t=agoraBR();T=DN(t.getFullYear(),t.getMonth()+1,t.getDate());TY=t.getFullYear();
   hero(t);fases();frentes();textos();linha(false);
 }
 
@@ -877,7 +878,7 @@ document.addEventListener("click",e=>{
   $("bandbox").scrollIntoView({behavior:RM()?"auto":"smooth",block:"start"});
 });
 // vira sozinha à meia-noite e quando a aba volta a aparecer
-const virou=()=>{const n=new Date();if(DN(n.getFullYear(),n.getMonth()+1,n.getDate())!==T)tudo()};
+const virou=()=>{const n=agoraBR();if(DN(n.getFullYear(),n.getMonth()+1,n.getDate())!==T)tudo()};
 setInterval(virou,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)virou()});
 $("bt-atualizar").addEventListener("click",()=>location.reload());
