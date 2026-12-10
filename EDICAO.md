@@ -3,6 +3,8 @@
 Tudo o que muda no site fica num bloco só, no começo do `<script>` do `index.html`, entre as linhas
 `DADOS: edite só este bloco` e `FIM DOS DADOS`. Numa atualização normal, o resto do arquivo (visual e código) não é tocado.
 
+A atualização de rotina é feita pela tarefa agendada descrita em ROTINA.md. Este guia vale para ela e para qualquer edição à mão.
+
 Os campos dos marcos são os mesmos da Folhinha do Brasil (`d`, `e`, `h`, `t`, `l`, `c`, `x`, `m`). O BetTrack só acrescenta a fonte (`f`) e o número em destaque (`n` e `nl`).
 
 ## Passo a passo de uma atualização
@@ -13,7 +15,7 @@ Os campos dos marcos são os mesmos da Folhinha do Brasil (`d`, `e`, `h`, `t`, `
 4. `EV`: se a novidade é um marco da linha do tempo, inclua no lugar certo da ordem de datas.
 5. `FRENTES`: se o Congresso ou o STF mudaram de etapa, atualize `at` e o texto `s`.
 6. `NUM`: troque os números que mudaram.
-7. Rode `python3 tools/aplicar-padrao.py`: ele devolve o padrão dos sites (ícones, tema claro/escuro, link de pular, `<main>`, link de Privacidade) se a página tiver vindo sem ele. Faça a mesma troca na página original.
+7. Rode `python3 tools/aplicar-padrao.py`: ele devolve o padrão dos sites (ícones, tema claro/escuro, link de pular, `<main>`, link de Privacidade) se a página tiver vindo sem ele.
 8. Abra o site no celular e confira (veja "Conferência", no fim).
 9. Faça o commit com a mensagem `Atualiza AAAA-MM-DD: o que mudou`.
 

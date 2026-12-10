@@ -29,7 +29,8 @@ Atualizado em 09/12/2026.
 
 ## Checklist de toda mudança
 - git pull --rebase antes de editar e antes de publicar.
-- index.html é espelho da página "BetTrack" no Claude: mudar nos dois lados, iguais. Se um deles regravar o arquivo inteiro, rodar `python3 tools/aplicar-padrao.py` para devolver o padrão.
+- Desde 10/12/2026 o index.html deste repositório é a fonte do site. A página antiga no Claude não é mais atualizada. Se alguém regravar o arquivo inteiro, rodar `python3 tools/aplicar-padrao.py` para devolver o padrão.
+- Atualização automática: tarefa agendada "BetTrack: atualizar site", todo dia às 7h35 e às 19h35 (horário de Brasília). O texto da tarefa está em ROTINA.md.
 - 404.html e privacidade/index.html saem de `python3 tools/paginas.py`; mudar o texto lá.
 - Conferir em tela de celular, nos dois modos de cor, e sem erro no console ("BetTrack, confira os dados" aponta marco sem fonte).
 - Marcar aqui o que foi feito.
