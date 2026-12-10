@@ -12,10 +12,10 @@ Atualizado em 09/12/2026.
 - [x] Domínio betrack.com.br no GitHub Pages
 - [x] Padrão dos sites (09/12): ícones completos (ico, svg, png e Tela de Início), manifest, link de pular para o conteúdo, cor da barra do navegador por tema, imagem de compartilhamento, 404, Privacidade, robots e sitemap
 - [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador
+- [x] Search Console verificado pelo arquivo HTML e sitemap processado (09/12)
 
 ## Próximos (em ordem)
 - [ ] Conferir o Enforce HTTPS no GitHub Pages (depende do Vila)
-- [ ] Cadastrar no Search Console e enviar o sitemap (o arquivo de verificação já está na raiz)
 - [ ] Atualizar os marcos conforme o Congresso e o STF andarem (EDICAO.md); datas para vigiar: recesso de 23/12 a 01/02 e fim da MP em 04/03/2027
 - [ ] Hospedar as fontes no próprio site (hoje vêm do Google Fonts): mais rápido e sem enviar o IP do visitante ao Google
 
