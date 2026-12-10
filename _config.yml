@@ -2,3 +2,5 @@
 exclude:
   - EDICAO.md
   - README.md
+  - ROADMAP.md
+  - tools

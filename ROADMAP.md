@@ -1,0 +1,32 @@
+# Roadmap · BetTrack · betrack.com.br
+
+Site independente que conta os dias da proibição das bets no Brasil (MP 1.394/2026). Sem dados pessoais e sem links para sites de apostas. Passo a passo de cada atualização: EDICAO.md. Padrões dos sites: PADRAO.md no repositório Bolaoloteca.
+
+Atualizado em 09/12/2026.
+
+## Feito
+- [x] Placa "o Brasil está há N dias sem bets" e contagem do prazo da MP
+- [x] Linha do tempo clicável, com filtros por tema e a fonte de cada marco
+- [x] O que mudou, em que pé estão o Congresso e o STF, cenários, os dois lados, números, todos os marcos e ajuda
+- [x] Modo claro como padrão e escuro por botão; botão de atualizar
+- [x] Domínio betrack.com.br no GitHub Pages
+- [x] Padrão dos sites (09/12): ícones completos (ico, svg, png e Tela de Início), manifest, link de pular para o conteúdo, cor da barra do navegador por tema, imagem de compartilhamento, 404, Privacidade, robots e sitemap
+- [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador
+
+## Próximos (em ordem)
+- [ ] Conferir o Enforce HTTPS no GitHub Pages (depende do Vila)
+- [ ] Cadastrar no Search Console e enviar o sitemap (o arquivo de verificação já está na raiz)
+- [ ] Atualizar os marcos conforme o Congresso e o STF andarem (EDICAO.md); datas para vigiar: recesso de 23/12 a 01/02 e fim da MP em 04/03/2027
+- [ ] Hospedar as fontes no próprio site (hoje vêm do Google Fonts): mais rápido e sem enviar o IP do visitante ao Google
+
+## Depois
+- [ ] Medição de acessos sem cookies
+- [ ] Aviso por notificação quando a MP for votada ou o STF julgar
+- [ ] Contagem equivalente para outras datas do setor, se fizer sentido
+
+## Checklist de toda mudança
+- git pull --rebase antes de editar e antes de publicar.
+- index.html é espelho da página "BetTrack" no Claude: mudar nos dois lados, iguais. Se um deles regravar o arquivo inteiro, rodar `python3 tools/aplicar-padrao.py` para devolver o padrão.
+- 404.html e privacidade/index.html saem de `python3 tools/paginas.py`; mudar o texto lá.
+- Conferir em tela de celular, nos dois modos de cor, e sem erro no console ("BetTrack, confira os dados" aponta marco sem fonte).
+- Marcar aqui o que foi feito.
