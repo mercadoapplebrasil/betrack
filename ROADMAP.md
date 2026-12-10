@@ -14,6 +14,8 @@ Atualizado em 09/12/2026.
 - [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador
 - [x] Search Console verificado pelo arquivo HTML e sitemap processado (09/12)
 - [x] HTTPS obrigatório ligado no GitHub Pages (09/12)
+- [x] Identidade visual (09/12): símbolo novo (placar de virar com a linha laranja do "track") no topo do site e em todos os ícones; logo, guia em PDF e arquivos no Drive › DESENVOLVEDOR › SITES › BetTrack
+- [x] Rodapé menor (09/12): fontes, aviso e Privacidade em três linhas curtas
 
 ## Próximos (em ordem)
 - [ ] Atualizar os marcos conforme o Congresso e o STF andarem (EDICAO.md); datas para vigiar: recesso de 23/12 a 01/02 e fim da MP em 04/03/2027

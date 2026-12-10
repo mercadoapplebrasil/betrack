@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16223f"/><rect x="9" y="14" width="21" height="36" rx="5" fill="#f5f6f9"/><rect x="34" y="14" width="21" height="36" rx="5" fill="#f5f6f9"/><rect x="9" y="30" width="46" height="3" fill="#d94f08"/><circle cx="13.5" cy="31.5" r="2" fill="#16223f"/><circle cx="50.5" cy="31.5" r="2" fill="#16223f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120.00 120.00">
+<rect rx="26" fill="#16223F"/>
+<rect x="17" y="22" width="40" height="76" rx="9" fill="#F5F6F9"/>
+<rect x="63" y="22" width="40" height="76" rx="9" fill="#F5F6F9"/>
+<path d="M17 60 H57 V89 A9 9 0 0 1 48 98 H26 A9 9 0 0 1 17 89 Z" fill="#D9DEE9"/>
+<path d="M63 60 H103 V89 A9 9 0 0 1 94 98 H72 A9 9 0 0 1 63 89 Z" fill="#D9DEE9"/>
+<rect x="11" y="57" width="98" height="6" rx="3" fill="#FF7A33"/>
+<circle cx="12" cy="60" r="6" fill="#FF7A33"/>
+<circle cx="108" cy="60" r="6" fill="#FF7A33"/>
+<circle cx="60" cy="60" r="3.2" fill="#16223F"/></svg>
