@@ -508,7 +508,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-10",h:"19h35"};
+const CONFERIDO={d:"2026-12-11",h:"7h42"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -543,18 +543,21 @@ const FONTES={
  cnnrecesso:{n:"CNN Brasil",s:"as regras do recesso do Judiciário",u:"https://www.cnnbrasil.com.br/nacional/brasil/recesso-forense-como-ficam-decisoes-e-processos-a-partir-desta-sexta-20/"},
  pub1210:{n:"Agência Pública",s:"a comissão da MP deve ficar para 2027",u:"https://apublica.org/2026/12/maioria-no-pais-quer-lei-proibindo-bets-em-2026-mas-congresso-deve-adiar-para-proximo-ano/"},
  conv1209:{n:"Convergência Digital",s:"Anatel e Fazenda renovam a derrubada automática de sites",u:"https://convergenciadigital.com.br/governo/anatel-derrubou-mais-de-150-mil-paginas-de-bets-ilegais/"},
+ met1210:{n:"Metrópoles",s:"Alckmin cobra a votação da MP",u:"https://www.metropoles.com/brasil/alckmin-cobra-que-congresso-nacional-vote-mp-de-lula-que-proibe-as-bets"},
+ amt1210:{n:"AtualMT",s:"o balanço do Ministério da Justiça sobre sites bloqueados",u:"https://atualmt.com.br/2026/12/10/mjsp-amplia-combate-as-apostas-ilegais-e-bloqueia-mais-de-126-mil-sites-em-2026"},
+ trib1210:{n:"Tribuna do Sertão",s:"o Ministério da Justiça notifica a Meta",u:"https://www.tribunadosertao.com.br/financas/2026/12/10/1042171-governo-notifica-meta-para-barrar-propagandas-de-bets-camufladas-nas-plataformas"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-10",t:"Em reunião do Conselhão, o vice-presidente Geraldo Alckmin cobra que o Congresso vote a MP. Ele atribui à proibição uma alta de quase 7% no consumo dos supermercados.",f:["met1210"]},
+ {d:"2026-12-10",t:"Segundo o Ministério da Justiça, 87.692 sites foram bloqueados e 183 aplicativos removidos desde a MP, até 7 de dezembro. A Polícia Federal faz a Operação Véu de Maia, com nove mandados em GO, SP e RS.",f:["amt1210"]},
+ {d:"2026-12-10",t:"O Ministério da Justiça notificou a Meta em 2 de dezembro para tirar do ar perfis que oferecem apostas no Instagram. O monitoramento soma 1.231 perfis, com cerca de 264,9 milhões de seguidores.",f:["trib1210"]},
  {d:"2026-12-10",t:"Parlamentares ouvidos pela Agência Pública não contam com a instalação da comissão mista ainda este ano. A CAE do Senado aprovou em 8 de dezembro um pedido de audiência sobre o tema, sem data marcada, e uma coalizão de 24 entidades cobra Alcolumbre antes do recesso.",f:["pub1210"]},
  {d:"2026-12-09",t:"A Anatel e a Secretaria de Prêmios e Apostas renovam até dezembro de 2028 o acordo de derrubada automática de sites sem autorização. Segundo o governo, cerca de 150 mil páginas saíram do ar desde outubro de 2024.",f:["conv1209"]},
  {d:"2026-12-09",h:"20h",t:"A linha do tempo subiu para o topo, ficou clicável e passou a mostrar a fonte de cada marco."},
  {d:"2026-12-08",t:"Segundo a coluna Painel, da Folha, o governo desiste por ora de pedir de novo urgência para o PL 5.477, que torna crime explorar bets. A MP segue como prioridade, mas sem comissão instalada.",f:["bnl1208"]},
- {d:"2026-12-07",t:"O Globo aponta que a votação da MP deve ficar para 2027, por causa do ajuste fiscal.",f:["bnl1207"]},
- {d:"2026-12-04",t:"Nos bastidores, a expectativa é que a comissão mista só seja instalada depois do Carnaval.",f:["bahia1204"]},
- {d:"2026-12-03",t:"A comissão mista chegou a 42 nomes para 52 vagas, ainda sem presidente nem relator.",f:["focus1203"]},
- {d:"2026-12-02",t:"O líder do governo na Câmara, Paulo Pimenta, disse que a comissão pode ser instalada nos próximos dias.",f:["focus1203"]}
+ {d:"2026-12-07",t:"O Globo aponta que a votação da MP deve ficar para 2027, por causa do ajuste fiscal.",f:["bnl1207"]}
 ];
 
 const EV=[
@@ -588,6 +591,7 @@ const EV=[
  {d:"2026-12-03",l:"42 de 52",t:"Comissão chega a 42 de 52 nomes",c:"Congresso",n:"42 de 52",nl:"vagas preenchidas na comissão mista",x:"Faltam 7 indicações do Senado e 3 da Câmara. A comissão ainda não tem presidente nem relator.",f:["focus1203"]},
  {d:"2026-12-04",l:"Depois do Carnaval?",t:"Instalação pode ficar para depois do Carnaval",c:"Congresso",x:"Nos bastidores do Congresso, a expectativa é que a comissão só seja instalada depois do Carnaval de 2027, perto do fim do prazo.",f:["bahia1204"]},
  {d:"2026-12-07",l:"Votação em 2027",t:"Votação deve ficar para 2027",c:"Congresso",x:"Segundo O Globo, o ajuste fiscal tomou a pauta das últimas semanas do ano.",f:["bnl1207"]},
+ {d:"2026-12-10",l:"87.692 sites",t:"Balanço: 87.692 sites bloqueados",c:"Ilegais",n:"87.692",nl:"sites bloqueados desde a MP, até 7 de dezembro",x:"O Ministério da Justiça informa também 183 aplicativos removidos no período. A Polícia Federal deflagra a Operação Véu de Maia contra quem movimenta dinheiro de operadores irregulares.",f:["amt1210"]},
  {d:"2026-12-20",l:"Recesso do STF",t:"Judiciário entra em recesso",c:"Justiça",x:"Pela regra de todo fim de ano, o Supremo para as sessões. Os prazos ficam suspensos até 31 de janeiro, e casos urgentes vão para o plantão.",f:["cnnrecesso"]},
  {d:"2026-12-23",l:"Recesso",t:"Começa o recesso do Congresso",c:"Congresso",m:1,n:"41 dias",nl:"com a contagem do prazo parada",x:"A contagem dos 120 dias da MP para até 1º de fevereiro.",f:["cf"]},
  {d:"2027-02-01",l:"Novo Congresso",t:"Posse do novo Congresso",c:"Congresso",m:1,x:"Deputados e senadores eleitos em outubro tomam posse e escolhem as Mesas da Câmara e do Senado.",f:["cf"]},
@@ -606,6 +610,7 @@ const NUM=[
  {v:"99",l:"emendas",s:"apresentadas à MP; 5 foram retiradas",f:["congresso"]},
  {v:"42 de 52",l:"vagas preenchidas",s:"na comissão mista, sem presidente nem relator",f:["focus1203"]},
  {v:"4",l:"ações no STF",s:"contra a medida provisória",f:["stf1108"]},
+ {v:"87.692",l:"sites bloqueados",s:"desde a MP até 7 de dezembro, segundo o Ministério da Justiça",f:["amt1210"]},
  {v:"5.209",l:"endereços",s:"de sites ilegais com derrubada pedida em setembro",f:["agenciagov"]},
  {v:"34.785",l:"sites ilegais",s:"confirmados pelo monitoramento até 1º de novembro",f:["bnl1103"]},
  {v:"−10%",l:"no Pix das apostas",s:"queda vista pelo Banco Central logo após o anúncio",f:["agenciagov"]},
