@@ -101,7 +101,7 @@ PRIV = '''<h1>Privacidade</h1>
 <p class="lead">O BetTrack não pede cadastro, não tem formulário, não usa cookies de rastreamento nem anúncios. O site não guarda dados pessoais de ninguém.</p>
 <div class="card">
 <h2 style="margin-top:0">O que fica no seu navegador</h2>
-<p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro) que você escolheu no botão do topo. Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>
+<p>Só preferências, guardadas no seu aparelho: o tema (claro ou escuro) que você escolheu no botão do topo, o assunto escolhido no filtro e quais seções você deixou abertas ou fechadas. Elas não são enviadas para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>
 <p>A contagem de dias usa o calendário de Brasília, calculado no seu aparelho. Nada disso sai dele.</p>
 </div>
 <div class="card">
