@@ -14,3 +14,9 @@ Publicado em https://betrack.com.br pelo GitHub Pages (ramo `main`).
 - `_config.yml`: deixa a documentação fora do site publicado.
 
 Sem dados pessoais e sem links para sites de apostas.
+
+## Logo (12/12/2026)
+
+- O símbolo é o tigre atrás das grades (escolha do Vila entre várias ideias): fundo laranja com listras, dois olhos e as grades em azul-marinho. É um tigre genérico, desenhado para o site.
+- Fica em `favicon.svg`, no `<svg class="marca-s">` do topo do `index.html`, nos ícones PNG (`icon-192`, `icon-512`, `icon-maskable-512`, `apple-touch-icon`, `favicon-32`, `favicon.ico`) e no `og.png`.
+- O símbolo antigo (duas plaquinhas de contador com eixo laranja) saiu.
