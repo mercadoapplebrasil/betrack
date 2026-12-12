@@ -98,7 +98,7 @@ def pagina(titulo, descricao, canonico, corpo):
 
 
 PRIV = '''<h1>Privacidade</h1>
-<p class="lead">O BetTrack não pede cadastro, não tem formulário, não usa cookies de rastreamento nem ferramentas de análise ou de anúncios. O site não guarda dados pessoais de ninguém.</p>
+<p class="lead">O BetTrack não pede cadastro, não tem formulário, não usa cookies de rastreamento nem anúncios. O site não guarda dados pessoais de ninguém.</p>
 <div class="card">
 <h2 style="margin-top:0">O que fica no seu navegador</h2>
 <p>Uma preferência, guardada só no seu aparelho: o tema (claro ou escuro) que você escolheu no botão do topo. Ela não é enviada para ninguém. Para apagar, limpe os dados do site nas configurações do navegador.</p>
@@ -111,7 +111,7 @@ PRIV = '''<h1>Privacidade</h1>
 <div class="card">
 <h2 style="margin-top:0">Serviços de terceiros</h2>
 <ul>
-<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso (a página pedida e o navegador).</li>
+<li><b>Hospedagem:</b> o site fica no GitHub Pages. Como em qualquer hospedagem, o GitHub recebe seu endereço IP e dados técnicos do acesso (a página pedida e o navegador).</li><li><b>Contagem de visitas:</b> o site usa o Cloudflare Web Analytics para contar visitas, páginas abertas e de onde o acesso veio. Ele não usa cookies e não identifica quem você é; a Cloudflare recebe seu endereço IP e dados técnicos do acesso.</li>
 <li><b>Fontes de letra:</b> vêm do Google Fonts, então o Google recebe seu endereço IP quando a fonte é carregada.</li>
 <li><b>Links:</b> a fonte de cada marco leva a sites de notícias e do governo, que têm regras próprias. O BetTrack não tem links para sites de apostas.</li>
 </ul>
