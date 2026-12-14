@@ -508,7 +508,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-14",h:"7h35"};
+const CONFERIDO={d:"2026-12-14",h:"19h35"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -550,18 +550,21 @@ const FONTES={
  focus1211:{n:"Focus Gaming News",s:"Pimenta quer votar a MP ainda em 2026",u:"https://focusgn.com/brasil/governo-votacao-mp-bets-2026"},
  tvsim1211:{n:"TV Sim Brasil",s:"as vendas nos supermercados e a contestação do setor",u:"https://tvsimbrasil.com.br/brasil/politica/noticia/2026/12/11/proibicao-bets-perde-validade-marco-congresso-nao-votar"},
  giro1211:{n:"Focus Gaming News",s:"o resumo da semana: IBGE, pesquisas do IBJR e da AMIG",u:"https://focusgn.com/brasil/giro-da-semana-2026-12-11"},
+ bnl1212:{n:"BNLData",s:"a média diária de pedidos de bloqueio antes e depois da MP",u:"https://bnldata.com.br/dados-do-governo-pedidos-de-bloqueio-de-sites-ilegais-de-apostas-sobem-cerca-de-700-apos-a-proibicao/"},
+ bnl1213:{n:"BNLData",s:"a Federação Gaúcha e a perda de receita com as bets",u:"https://bnldata.com.br/presidente-da-fgf-aponta-que-proibicao-das-bets-reduziu-arrecadacao-do-futebol-gaucho/"},
+ bnl1214:{n:"BNLData",s:"a MP fora da pauta da última semana do Congresso",u:"https://bnldata.com.br/ultima-semana-do-congresso-tem-orcamento-vetos-maioridade-penal-e-misoginia-e-mp-das-bets-fica-para-2027/"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-14",t:"A MP não aparece na pauta da última semana de votações do ano, que tem Orçamento e vetos. Sem parecer da comissão mista, ela não pode ir ao plenário, e a análise fica para 2027.",f:["bnl1214"]},
+ {d:"2026-12-13",t:"O presidente da Federação Gaúcha de Futebol, Luciano Hocsman, diz à Rádio Gaúcha que a saída das bets reduziu a receita da entidade e dos clubes. Segundo ele, a federação não vai bancar as viagens das equipes no Gauchão 2027.",f:["bnl1213"]},
+ {d:"2026-12-12",t:"Pelas contas do BNLData com os balanços do governo, a média de sites enviados para bloqueio passa de cerca de 146 por dia antes da MP para 1.185 depois, alta de cerca de 700%.",f:["bnl1212"]},
  {d:"2026-12-11",t:"Segundo o IBGE, o setor de informação e comunicação cai 1,2% em outubro, com a saída das bets dos anúncios. O instituto diz que os dados não isolam o efeito exato da proibição.",f:["giro1211"]},
  {d:"2026-12-11",t:"Pesquisa do IBJR diz que 79% de quem segue apostando acha fácil achar sites clandestinos. A AMIG divulga um contradossiê, critica o método e diz que 36% das mulheres e 49% dos homens pararam de apostar.",f:["giro1211"]},
  {d:"2026-12-11",t:"A Abras, associação dos supermercados, registra alta de 6,5% nas vendas de alimentos na primeira semana sem bets e de 6,3% na seguinte, frente a 2025. A ANJL e o IBJR contestam a ligação com a MP: segundo o IBJR, as vendas já subiam 7,9% na semana anterior à proibição.",f:["tvsim1211"]},
  {d:"2026-12-11",t:"O líder do governo na Câmara, Paulo Pimenta, diz que o Executivo quer votar a MP ainda em 2026 e que a instalação da comissão mista depende do presidente do Congresso, Davi Alcolumbre.",f:["focus1211"]},
- {d:"2026-12-11",t:"Pelo balanço completo do Ministério da Justiça, mais de 126 mil sites irregulares foram bloqueados e 383 aplicativos removidos ao longo de 2026, somando os períodos antes e depois da MP.",f:["abr1211"]},
- {d:"2026-12-10",t:"Em reunião do Conselhão, o vice-presidente Geraldo Alckmin cobra que o Congresso vote a MP. Ele atribui à proibição uma alta de quase 7% no consumo dos supermercados.",f:["met1210"]},
- {d:"2026-12-10",t:"Segundo o Ministério da Justiça, 87.692 sites foram bloqueados e 183 aplicativos removidos desde a MP, até 7 de dezembro. A Polícia Federal faz a Operação Véu de Maia, com nove mandados em GO, SP e RS.",f:["amt1210"]},
- {d:"2026-12-10",t:"O Ministério da Justiça notificou a Meta em 2 de dezembro para tirar do ar perfis que oferecem apostas no Instagram. O monitoramento soma 1.231 perfis, com cerca de 264,9 milhões de seguidores.",f:["trib1210"]}
+ {d:"2026-12-11",t:"Pelo balanço completo do Ministério da Justiça, mais de 126 mil sites irregulares foram bloqueados e 383 aplicativos removidos ao longo de 2026, somando os períodos antes e depois da MP.",f:["abr1211"]}
 ];
 
 const EV=[
