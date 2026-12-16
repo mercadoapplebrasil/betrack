@@ -509,7 +509,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-15",h:"19h43"};
+const CONFERIDO={d:"2026-12-16",h:"7h39"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -563,18 +563,24 @@ const FONTES={
  espn1215:{n:"ESPN Brasil",s:"a perda estimada pelo Comitê Olímpico do Brasil",u:"https://www.espn.com.br/olimpiadas/artigo/_/id/17640734/fim-bets-como-cob-lida-perda-200-milhoes-sem-inteferir-repasse-confederacoes"},
  yog1215:{n:"Yogonet",s:"os clubes da Série A de 2027 sem patrocinador máster",u:"https://www.yogonet.com/brasil/noticias/2026/12/15/11117-proibicao-das-bets-deixa-15-clubes-da-serie-a-sem-patrocinador-master-para-2027"},
  bnl1215:{n:"BNLData",s:"a lista de prioridades do governo sem a MP",u:"https://bnldata.com.br/governo-divulga-pauta-da-ultima-semana-de-votacoes-e-mp-das-bets-fica-de-fora/"},
+ met1216:{n:"Metrópoles",s:"os anúncios de bets nas redes e o balanço de sites ilegais",u:"https://www.metropoles.com/sao-paulo/apesar-de-proibicao-anuncios-de-bets-continuam-nas-redes-sociais"},
+ ant1215:{n:"O Antagonista",s:"a discussão da MP deixada para 2027",u:"https://oantagonista.com.br/brasil/a-jogada-no-congresso-para-retomar-as-bets/"},
+ sbt1215:{n:"SBT News",s:"a previsão de análise da MP só em 2027",u:"https://sbtnews.sbt.com.br/colunas/coluna-da-victoria/lider-preve-analise-de-proibicao-das-bets-apenas-ano-que-vem"},
+ cam1215:{n:"Agência Câmara",s:"o projeto sobre marcas em uniformes de menores de 18 anos",u:"https://www.camara.leg.br/noticias/1329629-comissao-aprova-projeto-que-proibe-exposicao-de-marcas-improprias-em-uniformes-esportivos-usados-por-criancas-e-adolescentes"},
+ bnlcor:{n:"BNLData",s:"a queda de patrocínios prevista pelo Corinthians",u:"https://bnldata.com.br/sem-bets-brasileirao-2027-comeca-com-15-camisas-sem-master-e-corinthians-preve-perder-r-69-milhoes/"},
+ inft1214:{n:"InfoTimão",s:"o Conselho do Corinthians reprova o orçamento de 2027",u:"https://www.infotimao.com.br/post/corinthians-conselho-reprova-orcamento-2027-osmar-stabile"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-16",t:"Anúncios de apostas seguem nas redes sociais quase três meses depois da MP, mostra o Metrópoles. De 25 de setembro a 11 de dezembro, o governo identificou e encaminhou para bloqueio 94.297 sites ilegais.",f:["met1216"]},
+ {d:"2026-12-15",t:"O deputado Augusto Coutinho (Republicanos-PE) diz que a MP das bets deve ser discutida só em 2027. Segundo ele, o presidente da Câmara, Hugo Motta, afirmou que trataria do assunto no próximo ano.",f:["ant1215","sbt1215"]},
+ {d:"2026-12-15",t:"A Agência Câmara informa que uma comissão aprovou o PL 4.754/2025, que proíbe marcas de apostas, bebidas alcoólicas e cigarros em uniformes de atletas menores de 18 anos. O texto segue para a Comissão de Constituição e Justiça.",f:["cam1215"]},
  {d:"2026-12-15",t:"O MPF e a Receita Federal fazem a Operação Blefe contra um grupo empresarial de apostas online, com 16 mandados de busca em PE, SP e MG e bloqueio de R$ 228 milhões. A investigação apura crimes tributários, evasão de divisas e lavagem de dinheiro.",f:["mpf1215"]},
  {d:"2026-12-15",t:"Termina o prazo para as empresas que perderam a licença acertarem as contas com a Fazenda. Quem não cumprir pode ter processos de punição retomados.",f:["focusprazo"]},
  {d:"2026-12-15",t:"O presidente do Comitê Olímpico do Brasil, Marco La Porta, estima perda de cerca de R$ 200 milhões até os Jogos de 2028 com o fim das bets. Segundo ele, cortes internos e reservas preservam o repasse às confederações.",f:["espn1215"]},
  {d:"2026-12-15",t:"A cerca de uma semana do recesso do Congresso, a comissão mista da MP segue sem instalação, sem presidente e sem relator.",f:["focus1215"]},
- {d:"2026-12-14",h:"22h",t:"O governo divulga sete prioridades para a última semana de votações do ano, e a MP das bets não está na lista. O anúncio é do líder no Congresso, Randolfe Rodrigues (PT-AP).",f:["bnl1215"]},
- {d:"2026-12-14",t:"Levantamento da Máquina do Esporte mostra 15 dos 20 clubes da Série A de 2027 ainda sem patrocinador máster definido.",f:["yog1215"]},
- {d:"2026-12-14",t:"No plenário do Senado, Eduardo Girão (Novo-CE) pede que a MP seja votada antes de perder a validade, em março, e defende a proibição definitiva das bets.",f:["sen1214"]},
- {d:"2026-12-14",t:"A ANJL, associação que representa empresas de apostas, diz que 71.686 sites ilegais surgiram desde a MP, cerca de 200 por dia. O método da contagem não é detalhado.",f:["gbr1214"]}
+ {d:"2026-12-14",t:"O Conselho do Corinthians reprova, por 94 votos a 6, o orçamento de 2027. A proposta previa R$ 69 milhões a menos em patrocínios do que em 2026, queda ligada em parte ao fim das bets.",f:["inft1214","bnlcor"]}
 ];
 
 const EV=[
@@ -628,7 +634,7 @@ const NUM=[
  {v:"99",l:"emendas",s:"apresentadas à MP; 5 foram retiradas",f:["congresso"]},
  {v:"42 de 52",l:"vagas preenchidas",s:"na comissão mista, sem presidente nem relator",f:["focus1203"]},
  {v:"4",l:"ações no STF",s:"contra a medida provisória",f:["stf1108"]},
- {v:"87.692",l:"sites bloqueados",s:"desde a MP até 7 de dezembro, segundo o Ministério da Justiça",f:["amt1210"]},
+ {v:"94.297",l:"pedidos de bloqueio",s:"de sites ilegais encaminhados pelo governo, de 25 de setembro a 11 de dezembro",f:["met1216"]},
  {v:"5.209",l:"endereços",s:"de sites ilegais com derrubada pedida em setembro",f:["agenciagov"]},
  {v:"71.686",l:"sites ilegais",s:"surgidos desde a MP, segundo a ANJL, que representa empresas de apostas",f:["gbr1214"]},
  {v:"−10%",l:"no Pix das apostas",s:"queda vista pelo Banco Central logo após o anúncio",f:["agenciagov"]},
