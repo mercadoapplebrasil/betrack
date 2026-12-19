@@ -509,7 +509,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-18",h:"7h36"};
+const CONFERIDO={d:"2026-12-19",h:"7h36"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -575,18 +575,20 @@ const FONTES={
  sen1217:{n:"Agência Senado",s:"Izalci cobra a votação da MP",u:"https://www12.senado.leg.br/noticias/materias/2026/12/17/izalci-cobra-votacao-de-medida-provisoria-que-proibe-bets"},
  tpr1217:{n:"Tribuna do Paraná",s:"a Fazenda estuda devolver as outorgas das bets",u:"https://www.tribunapr.com.br/noticias/economia/fazenda-estuda-devolver-outorgas-das-bets-para-aprovar-proibicao/"},
  focus1217:{n:"Focus Gaming News",s:"a comissão mista chega a 44 indicados",u:"https://focusgn.com/brasil/comissao-mp-bets-44-parlamentares-indicados"},
+ for1218:{n:"Revista Fórum",s:"a AGU processa Meta e TikTok por anúncios de bets",u:"https://revistaforum.com.br/revista-forum/agu-multa-meta-tiktok-bets"},
+ maq1218:{n:"Máquina do Esporte",s:"o estudo da Gambling Intel sobre a fatia das plataformas ilegais",u:"https://maquinadoesporte.com.br/apostas/bets-ilegais-atingem-74-do-mercado-brasileiro-apos-proibicao-das-apostas-diz-estudo/"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-18",h:"21h",t:"A AGU entra com ação civil pública contra Meta e TikTok e cobra ao menos R$ 3,14 milhões pelos anúncios de apostas exibidos depois da proibição: R$ 1,77 milhão da Meta e R$ 1,37 milhão do TikTok. Também pede que as plataformas barrem novas campanhas, sob multa por anúncio.",f:["for1218"]},
+ {d:"2026-12-18",t:"Estudo da Gambling Intel estima que plataformas não regulamentadas ficam com 74% da receita de apostas online no Brasil em outubro, contra 43% no terceiro trimestre. A própria pesquisa diz que isso mostra a divisão do mercado, não necessariamente mais receita.",f:["maq1218"]},
  {d:"2026-12-17",t:"O ministro da Fazenda, Dario Durigan, diz ver com bons olhos incluir a devolução das outorgas de R$ 30 milhões pagas pelas empresas numa negociação com o Congresso para aprovar a MP. Segundo ele, dos R$ 2,1 bilhões que estavam nas contas dos apostadores, restam cerca de R$ 60 milhões a devolver.",f:["tpr1217"]},
  {d:"2026-12-17",t:"No Plenário do Senado, Izalci Lucas (PL-DF) cobra a votação da MP antes que ela perca a validade, em março. Ele cita pesquisa segundo a qual 86% dos apostadores ouvidos defendem manter a proibição.",f:["sen1217"]},
  {d:"2026-12-17",t:"A comissão mista da MP chega a 44 indicados para 52 vagas, segundo a Focus Gaming News, com base no painel do Senado. Ela segue sem instalação, presidente ou relator.",f:["focus1217"]},
  {d:"2026-12-16",t:"O governo estuda publicar de novo a MP em 2027 para manter a proibição até 1º de junho, segundo a Folha, citada pelo Brasil 247. Em nota, a Presidência defende a aprovação do texto original e lembra que a regra atual vale até março.",f:["b2471217"]},
  {d:"2026-12-16",t:"Representantes do comércio e dos serviços também falam em reeditar a MP. O presidente da Abras, João Galassi, e o deputado Zé Neto (PT-BA) dizem que há essa possibilidade.",f:["terra1216"]},
- {d:"2026-12-16",t:"Sai no Diário Oficial o acórdão em que o TCU aponta que o projeto do Orçamento de 2027 ainda conta com a arrecadação das bets. A perda estimada fica entre R$ 5,3 bilhões e R$ 6,7 bilhões.",f:["bnl1216"]},
- {d:"2026-12-16",t:"Anúncios de apostas seguem nas redes sociais quase três meses depois da MP, mostra o Metrópoles. De 25 de setembro a 11 de dezembro, o governo identificou e encaminhou para bloqueio 94.297 sites ilegais.",f:["met1216"]},
- {d:"2026-12-15",t:"O deputado Augusto Coutinho (Republicanos-PE) diz que a MP das bets deve ser discutida só em 2027. Segundo ele, o presidente da Câmara, Hugo Motta, afirmou que trataria do assunto no próximo ano.",f:["ant1215","sbt1215"]}
+ {d:"2026-12-16",t:"Sai no Diário Oficial o acórdão em que o TCU aponta que o projeto do Orçamento de 2027 ainda conta com a arrecadação das bets. A perda estimada fica entre R$ 5,3 bilhões e R$ 6,7 bilhões.",f:["bnl1216"]}
 ];
 
 const EV=[
@@ -622,6 +624,7 @@ const EV=[
  {d:"2026-12-07",l:"Votação em 2027",t:"Votação deve ficar para 2027",c:"Congresso",x:"Segundo O Globo, o ajuste fiscal tomou a pauta das últimas semanas do ano.",f:["bnl1207"]},
  {d:"2026-12-10",l:"87.692 sites",t:"Balanço: 87.692 sites bloqueados",c:"Ilegais",n:"87.692",nl:"sites bloqueados desde a MP, até 7 de dezembro",x:"O Ministério da Justiça informa também 183 aplicativos removidos no período. A Polícia Federal deflagra a Operação Véu de Maia contra quem movimenta dinheiro de operadores irregulares.",f:["amt1210"]},
  {d:"2026-12-15",l:"Acerto de contas",t:"Acaba o prazo para as empresas acertarem as contas",c:"Governo",x:"As empresas que perderam a licença têm até este dia para calcular e pagar o que devem e enviar os dados que faltam à Secretaria de Prêmios e Apostas. Quem não cumprir pode ter processos de punição retomados.",f:["focusprazo"]},
+ {d:"2026-12-18",l:"AGU x Meta e TikTok",t:"AGU processa Meta e TikTok",c:"Governo",n:"R$ 3,14 mi",nl:"cobrados das duas plataformas por anúncios de apostas",x:"A ação civil pública usa o monitoramento do Ministério da Justiça, que conta mais de 3,1 mil anúncios irregulares depois da proibição. A AGU pede que o dinheiro vá para o Fundo de Defesa de Direitos Difusos.",f:["for1218"]},
  {d:"2026-12-20",l:"Recesso do STF",t:"Judiciário entra em recesso",c:"Justiça",x:"Pela regra de todo fim de ano, o Supremo para as sessões. Os prazos ficam suspensos até 31 de janeiro, e casos urgentes vão para o plantão.",f:["cnnrecesso"]},
  {d:"2026-12-23",l:"Recesso",t:"Começa o recesso do Congresso",c:"Congresso",m:1,n:"41 dias",nl:"com a contagem do prazo parada",x:"A contagem dos 120 dias da MP para até 1º de fevereiro.",f:["cf"]},
  {d:"2027-02-01",l:"Novo Congresso",t:"Posse do novo Congresso",c:"Congresso",m:1,x:"Deputados e senadores eleitos em outubro tomam posse e escolhem as Mesas da Câmara e do Senado.",f:["cf"]},
