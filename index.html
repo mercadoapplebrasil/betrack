@@ -509,7 +509,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-21",h:"7h35"};
+const CONFERIDO={d:"2026-12-22",h:"7h35"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -579,18 +579,19 @@ const FONTES={
  maq1218:{n:"Máquina do Esporte",s:"o estudo da Gambling Intel sobre a fatia das plataformas ilegais",u:"https://maquinadoesporte.com.br/apostas/bets-ilegais-atingem-74-do-mercado-brasileiro-apos-proibicao-das-apostas-diz-estudo/"},
  bnl1218:{n:"BNLData",s:"o IBJR diz que a proibição favorece o crime",u:"https://bnldata.com.br/proibicao-das-bets-favorece-atividades-criminosas-diz-ibjr/"},
  tvs1221:{n:"TV Sim Brasil",s:"o estudo da Sports Value sobre a perda de patrocínios no futebol",u:"https://tvsimbrasil.com.br/brasil/esportes/noticia/2026/12/21/fim-das-bets-custou-r1-bi-futebol-brasileiro"},
+ igb1221:{n:"iGB Brasil",s:"a arrecadação federal com apostas até novembro",u:"https://igamingbusiness.com/br/financas/arrecadacao-com-bets-cresce-387-em-2026-mas-registra-forte-queda-em-novembro-apos-proibicao-das-apostas/"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-21",t:"Dados da Receita Federal, citados pelo iGB Brasil, mostram que a arrecadação atribuída às bets cai para R$ 31 milhões em novembro, contra R$ 166 milhões em novembro de 2025. No ano, o setor de jogos e apostas soma R$ 12,8 bilhões até novembro, alta real de 38,7%, mas o ritmo de crescimento diminui mês a mês desde a proibição.",f:["igb1221"]},
  {d:"2026-12-20",t:"Estudo da consultoria Sports Value, apresentado na CNN Brasil, estima que o futebol brasileiro já perdeu mais de R$ 1 bilhão em patrocínios com a proibição. Segundo Amir Somoggi, sócio da Sports Value, os novos patrocinadores pagam de duas a três vezes menos que as bets.",f:["tvs1221"]},
  {d:"2026-12-18",h:"17h52",t:"O IBJR, que representa empresas de apostas, diz que a proibição deixa o mercado só com plataformas clandestinas e favorece atividades criminosas. Segundo o instituto, os sites ilegais operam do exterior, sem checagem de identidade nem atendimento no país.",f:["bnl1218"]},
  {d:"2026-12-18",h:"21h",t:"A AGU entra com ação civil pública contra Meta e TikTok e cobra ao menos R$ 3,14 milhões pelos anúncios de apostas exibidos depois da proibição: R$ 1,77 milhão da Meta e R$ 1,37 milhão do TikTok. Também pede que as plataformas barrem novas campanhas, sob multa por anúncio.",f:["for1218"]},
  {d:"2026-12-18",t:"Estudo da Gambling Intel estima que plataformas não regulamentadas ficam com 74% da receita de apostas online no Brasil em outubro, contra 43% no terceiro trimestre. A própria pesquisa diz que isso mostra a divisão do mercado, não necessariamente mais receita.",f:["maq1218"]},
  {d:"2026-12-17",t:"O ministro da Fazenda, Dario Durigan, diz ver com bons olhos incluir a devolução das outorgas de R$ 30 milhões pagas pelas empresas numa negociação com o Congresso para aprovar a MP. Segundo ele, dos R$ 2,1 bilhões que estavam nas contas dos apostadores, restam cerca de R$ 60 milhões a devolver.",f:["tpr1217"]},
  {d:"2026-12-17",t:"No Plenário do Senado, Izalci Lucas (PL-DF) cobra a votação da MP antes que ela perca a validade, em março. Ele cita pesquisa segundo a qual 86% dos apostadores ouvidos defendem manter a proibição.",f:["sen1217"]},
- {d:"2026-12-17",t:"A comissão mista da MP chega a 44 indicados para 52 vagas, segundo a Focus Gaming News, com base no painel do Senado. Ela segue sem instalação, presidente ou relator.",f:["focus1217"]},
- {d:"2026-12-16",t:"O governo estuda publicar de novo a MP em 2027 para manter a proibição até 1º de junho, segundo a Folha, citada pelo Brasil 247. Em nota, a Presidência defende a aprovação do texto original e lembra que a regra atual vale até março.",f:["b2471217"]}
+ {d:"2026-12-17",t:"A comissão mista da MP chega a 44 indicados para 52 vagas, segundo a Focus Gaming News, com base no painel do Senado. Ela segue sem instalação, presidente ou relator.",f:["focus1217"]}
 ];
 
 const EV=[
@@ -650,6 +651,7 @@ const NUM=[
  {v:"71.686",l:"sites ilegais",s:"surgidos desde a MP, segundo a ANJL, que representa empresas de apostas",f:["gbr1214"]},
  {v:"−10%",l:"no Pix das apostas",s:"queda vista pelo Banco Central logo após o anúncio",f:["agenciagov"]},
  {v:"+140%",l:"atendimentos no SUS",s:"por transtorno do jogo, segundo a AGU",f:["diariope"]},
+ {v:"R$ 31 mi",l:"arrecadação das bets",s:"em novembro de 2026, contra R$ 166 mi um ano antes, segundo a Receita Federal",f:["igb1221"]},
  {v:"R$ 62,5 bi",l:"perdidos com apostas",s:"pelas famílias em 2025, segundo o Comsefaz",f:["dgabc0925"]},
  {v:"13 de 20",l:"clubes da Série A",s:"tinham patrocínio de bets antes da MP",f:["tribuna"]},
  {v:"R$ 900 mi",l:"por temporada",s:"no mínimo, em patrocínios fixos de bets na Série A",f:["tribuna"]}
