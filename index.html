@@ -509,7 +509,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-23",h:"7h35"};
+const CONFERIDO={d:"2026-12-24",h:"7h35"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -584,18 +584,20 @@ const FONTES={
  bnl1222f:{n:"BNLData",s:"a resposta da Fazenda, via LAI, sobre o efeito da proibição no consumo",u:"https://bnldata.com.br/fazenda-admite-que-pos-o-fim-das-bets-no-boletim-sem-estudo-nem-conta/"},
  bnl1221:{n:"BNLData",s:"o presidente do Conar fala ao Estadão sobre as bets ilegais",u:"https://bnldata.com.br/ate-o-conar-reconhece-proibicao-das-bets-fez-o-mercado-ilegal-crescer/"},
  jbr1221:{n:"Jornal de Brasília",s:"a MP sem votação e a pesquisa Febrafar/Unicamp com apostadores",u:"https://jornaldebrasilia.com.br/brasil-7/mp-que-proibiu-bets-no-brasil-fica-sem-votacao-e-pode-perder-validade-em-marco/"},
+ bahia1223:{n:"Bahia Notícias",s:"o recesso começa sem a comissão da MP instalada",u:"https://www.bahianoticias.com.br/noticia/325016-congresso-inicia-recesso-sem-instalar-comissao-para-analisar-mp-que-proibiu-apostas-nas-bets"},
+ bnl1223:{n:"BNLData",s:"a reportagem da Veja Negócios sobre empresas, empregos e mercado ilegal",u:"https://bnldata.com.br/apos-proibicao-das-bets-impasse-persiste-e-abre-espaco-para-lucros-do-crime-organizado/"},
  cf:{n:"Constituição",s:"os artigos 57 e 62, sobre o recesso e as medidas provisórias",u:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"}
 };
 
 const LOG=[
+ {d:"2026-12-23",t:"O Congresso entra em recesso sem instalar a comissão mista da MP, que tem 99 emendas e vale até 4 de março de 2027. Os senadores Eduardo Girão (Novo-CE) e Izalci Lucas (PL-DF) cobram a votação, segundo o Bahia Notícias.",f:["bahia1223"]},
+ {d:"2026-12-23",t:"Reportagem da Veja Negócios, citada pelo BNLData, conta 85 empresas licenciadas afetadas, cada uma com outorga de R$ 30 milhões, e cerca de 15,5 mil empregos ameaçados. A revista estima que R$ 41 bilhões dos R$ 100 bilhões apostados no ano foram para sites ilegais.",f:["bnl1223"]},
  {d:"2026-12-22",t:"O monitoramento da LegitBet, feito para associações de empresas de apostas, detecta 1.287 sites novos voltados ao Brasil de 14 a 20 de dezembro, média de 184 por dia. Desses, 917 são confirmados como sites de apostas, segundo o BNLData.",f:["bnl1222s"]},
  {d:"2026-12-22",t:"Em resposta a um pedido pela Lei de Acesso à Informação, a Secretaria de Política Econômica da Fazenda diz que não tem nota técnica nem cálculo sobre o efeito da proibição no consumo. Segundo a secretaria, a avaliação feita no Boletim MacroFiscal de novembro é qualitativa.",f:["bnl1222f"]},
  {d:"2026-12-21",h:"18h34",t:"Pesquisa da Febrafar com a Unicamp, com 1.489 apostadores ouvidos em outubro e novembro, aponta que 30,8% pararam de apostar e 66,2% reduziram o volume depois da proibição, segundo o Jornal de Brasília.",f:["jbr1221"]},
  {d:"2026-12-21",t:"O presidente do Conar, Eduardo Simon, diz ao Estadão que as bets ilegais cresceram depois que as empresas autorizadas pararam de anunciar. O órgão já enviou mais de 1,6 mil campanhas de sites ilegais às plataformas e à Secretaria de Prêmios e Apostas para derrubada.",f:["bnl1221"]},
  {d:"2026-12-21",t:"Dados da Receita Federal, citados pelo iGB Brasil, mostram que a arrecadação atribuída às bets cai para R$ 31 milhões em novembro, contra R$ 166 milhões em novembro de 2025. No ano, o setor de jogos e apostas soma R$ 12,8 bilhões até novembro, alta real de 38,7%, mas o ritmo de crescimento diminui mês a mês desde a proibição.",f:["igb1221"]},
  {d:"2026-12-20",t:"Estudo da consultoria Sports Value, apresentado na CNN Brasil, estima que o futebol brasileiro já perdeu mais de R$ 1 bilhão em patrocínios com a proibição. Segundo Amir Somoggi, sócio da Sports Value, os novos patrocinadores pagam de duas a três vezes menos que as bets.",f:["tvs1221"]},
- {d:"2026-12-18",h:"17h52",t:"O IBJR, que representa empresas de apostas, diz que a proibição deixa o mercado só com plataformas clandestinas e favorece atividades criminosas. Segundo o instituto, os sites ilegais operam do exterior, sem checagem de identidade nem atendimento no país.",f:["bnl1218"]},
- {d:"2026-12-18",h:"21h",t:"A AGU entra com ação civil pública contra Meta e TikTok e cobra ao menos R$ 3,14 milhões pelos anúncios de apostas exibidos depois da proibição: R$ 1,77 milhão da Meta e R$ 1,37 milhão do TikTok. Também pede que as plataformas barrem novas campanhas, sob multa por anúncio.",f:["for1218"]}
 ];
 
 const EV=[
@@ -642,7 +644,7 @@ const EV=[
 ];
 
 const FRENTES=[
- {n:"No Congresso",o:"Medida provisória 1.394/2026",steps:["Em vigor","Comissão mista","Câmara","Senado","Lei"],at:1,s:"A comissão de deputados e senadores que precisa dar o primeiro parecer ainda não foi instalada. Tem 44 nomes para 52 vagas, sem presidente e sem relator. O texto recebeu 99 emendas.",f:["congresso","focus1217"]},
+ {n:"No Congresso",o:"Medida provisória 1.394/2026",steps:["Em vigor","Comissão mista","Câmara","Senado","Lei"],at:1,s:"A comissão de deputados e senadores que precisa dar o primeiro parecer ainda não foi instalada. O Congresso entrou em recesso em 23 de dezembro sem instalá-la. Tem 44 nomes para 52 vagas, sem presidente e sem relator. O texto recebeu 99 emendas.",f:["congresso","focus1217","bahia1223"]},
  {n:"No STF",o:"Quatro ações contra a MP, com relatoria do ministro Luiz Fux",steps:["Ações","Audiência pública","Julgamento"],at:2,s:"Em 8 de novembro, Fux suspendeu os processos de instâncias inferiores sobre a MP até o Supremo julgar as ações 8024, 8027, 8028 e 8035. O julgamento no plenário ainda não tem data.",f:["stf1108","abr1103"]}
 ];
 
