@@ -510,7 +510,7 @@ a.sc .sc-tx small{font-size:13px;font-weight:700;color:inherit;opacity:.9}
    l = rótulo curto da faixa, c = tema, x = texto, m = 1 para marco principal.
    Do BetTrack: n = número em destaque, nl = o que o número mede, f = chaves das FONTES. */
 
-const CONFERIDO={d:"2026-12-30",h:"7h42"};
+const CONFERIDO={d:"2026-12-31",h:"7h43"};
 
 const PRAZO={pub:"2026-09-25",fora:"2026-10-06",fim:"2027-03-04",recesso:["2026-12-23","2027-02-01"],dias:120};
 
@@ -597,6 +597,9 @@ const FONTES={
  bnl1227:{n:"BNLData",s:"as emendas à MP das loterias que buscam repor o dinheiro das bets",u:"https://bnldata.com.br/emendas-a-mp-das-loterias-disputam-o-dinheiro-que-a-proibicao-das-bets-tirou/"},
  terra1228:{n:"Terra",s:"a suspensão do contrato entre Flamengo e Betano até março",u:"https://www.terra.com.br/esportes/flamengo/flamengo-e-betano-chegam-a-acordo-sobre-futuro-do-patrocinio-milionario,4358e499d6e7423b11526c34a9b46344eyuegk1x.html"},
  ofut1227:{n:"O Futbolero",s:"o Flamengo ainda sem patrocinador máster",u:"https://www.ofutebolero.com.br/seriea/flamengo-ainda-nao-fechou-novo-patrocinador-master-acordo-com-a-betano-preveria-espera-ate-marco-20261227.html"},
+ cnpl1231:{n:"Estadão, via CNPL",s:"a pesquisa Ipsos-Ipec sobre o uso de bets ilegais",u:"https://cnpl.org.br/perfis-falsos-telegram-e-apps-suspeitos-como-bets-ilegais-driblam-bloqueios-e-atraem-brasileiros"},
+ bnl1230:{n:"BNLData",s:"a declaração da IMGL sobre a proibição",u:"https://bnldata.com.br/imgl-alerta-que-proibicao-das-bets-no-brasil-pode-fortalecer-o-mercado-ilegal/"},
+ tvsen1230:{n:"TV Senado",s:"Girão cobra a votação da MP",u:"https://www12.senado.leg.br/tv/programas/argumento/2026/12/girao-cobra-empenho-e-espera-que-a-proxima-legislatura-aprove-a-mp-que-proibe-as-bets"},
  bnl1229:{n:"BNLData",s:"os sites suspeitos detectados na semana do Natal",u:"https://bnldata.com.br/semana-do-natal-tem-1-830-novos-sites-de-apostas-suspeitos-e-clone-da-bet365-anuncia-na-meta-que-esta-de-volta/"},
  plural1229:{n:"Plural",s:"os anúncios de apostas ativos na Meta",u:"https://www.plural.jor.br/curitiba/meta-anuncios-bets-proibicao/"},
  odia1229:{n:"Portal O Dia",s:"as ofertas de bets ilegais por SMS e ligações no Piauí",u:"https://portalodia.com/noticias/politica/bets-ilegais-enviam-sms-e-ligam-para-piauienses-com-ofertas-mesmo-apos-proibicao-600005500.html"},
@@ -604,14 +607,14 @@ const FONTES={
 };
 
 const LOG=[
+ {d:"2026-12-31",t:"Pesquisa Ipsos-Ipec com o Estadão, feita de 5 a 9 de novembro, indica que 19% de quem já apostou pela internet admite usar uma bet ilegal: 9% com certeza e 10% provavelmente.",f:["cnpl1231"]},
+ {d:"2026-12-30",t:"A IMGL, associação internacional de advogados da área de jogos, alerta que a proibição pode levar apostadores a sites ilegais, sem acabar com a atividade. Segundo o BNLData, a declaração será juntada à ação no STF.",f:["bnl1230"]},
+ {d:"2026-12-30",t:"O senador Eduardo Girão (Novo-CE) diz à TV Senado que há pouco empenho para votar a MP e que espera a aprovação pela próxima legislatura.",f:["tvsen1230"]},
  {d:"2026-12-29",t:"O Plural, de Curitiba, encontra 192 anúncios ativos na Meta que mostram ou citam jogos de aposta, em consultas nos dias 27 e 29. Ao menos 149 começaram depois da MP. Segundo a ação da AGU contra a empresa, a Meta diz ter revogado as autorizações para anúncios de apostas no Brasil.",f:["plural1229"]},
  {d:"2026-12-29",t:"A semana do Natal, de 21 a 27 de dezembro, tem 1.830 novos sites suspeitos de apostas, 42% a mais que a anterior, segundo o monitoramento da ANJL e do IBJR, que reúnem empresas do setor. O BNLData informa que 1.380 foram confirmados.",f:["bnl1229"]},
  {d:"2026-12-29",t:"Operadores ilegais enviam SMS e ligam para moradores do Piauí com ofertas de até R$ 70 em crédito, relata o Portal O Dia.",f:["odia1229"]},
  {d:"2026-12-28",t:"O contrato de patrocínio máster entre Flamengo e Betano está suspenso até 31 de março de 2027, à espera do destino da MP, informa o Terra. Segundo o colunista Lauro Jardim, do O Globo, os dois combinaram não mexer no espaço até lá. O clube não confirma esse combinado, diz O Futbolero.",f:["terra1228","ofut1227"]},
  {d:"2026-12-27",t:"A um mês do Brasileirão de 2027, que começa em 27 de janeiro, 16 dos 20 clubes da Série A não têm patrocinador máster confirmado, segundo a Rádio Pampa, com base no UOL. Só Palmeiras, Bragantino, Mirassol e Novorizontino já anunciaram marcas.",f:["pampa1227"]},
- {d:"2026-12-27",t:"O BNLData conta 20 emendas à MP 1.407/2026, que reduz a fatia dos prêmios nas loterias. Seis tentam repor receitas que as bets deixaram de pagar, e três delas mandam parte do dinheiro das loterias para o fundo da Polícia Federal.",f:["bnl1227"]},
- {d:"2026-12-26",t:"Com base em coluna do Metrópoles, a Folha de Curitiba relata que dezenas de influenciadores divulgam no X sites que imitam casas de apostas conhecidas. A Secretaria de Prêmios e Apostas diz que mais de 168 mil sites ilegais foram bloqueados, 91 mil deles depois da MP.",f:["fcur1226"]},
- {d:"2026-12-26",t:"O Brasil 247 cita levantamento da clínica Emerson Health com 2.219 pessoas atendidas de maio a outubro: entre as que pediram bloqueio do CPF, 93% seguiram apostando em sites ilegais. A dívida média desse grupo é de R$ 21,8 mil.",f:["b2471226"]},
 ];
 
 const EV=[
